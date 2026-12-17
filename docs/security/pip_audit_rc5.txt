@@ -1,0 +1,14 @@
+pip-audit (venv_audit) run on 2026-10-23 against the hash-locked requirement files; vulnerability data from the public PyPI/OSV services at run time.
+
+== server/requirements.lock
+No known vulnerabilities found
+
+== requirements.lock
+No known vulnerabilities found
+
+== requirements-build.lock
+No known vulnerabilities found
+
+== requirements-dev.lock
+No known vulnerabilities found
+

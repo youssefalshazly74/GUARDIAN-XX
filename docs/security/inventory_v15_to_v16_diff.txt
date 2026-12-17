@@ -1,0 +1,62 @@
+# inventory v15 (rc.4 build 3) -> v16 (rc.5 build 1), 2026-10-23: 187 -> 205 entries; 166 unchanged, 21 changed, 18 new, 0 removed
+
+## protected files (must be byte-identical to v15)
+  IDENTICAL  agent/src/features/epoch.py
+  IDENTICAL  shared/feature_spec.yaml
+  IDENTICAL  agent/tools/phase1_profile.py
+  IDENTICAL  agent/tools/phase0_sensor_validation.py
+  IDENTICAL  agent/tools/phase8_perf_gate.py
+  IDENTICAL  agent/tests/test_phase8_perf_gate.py
+  IDENTICAL  agent/src/hooks/keyboard.py
+
+## N6 keyboard / protected-context modules (finding N6; the manual test applies to rc.4 build 3 and rc.5 alike if identical)
+  IDENTICAL  agent/src/hooks/keyboard.py
+  IDENTICAL  agent/src/platform/protected_context.py
+  IDENTICAL  agent/src/features/epoch.py
+  IDENTICAL  agent/src/collector.py
+  IDENTICAL  agent/src/hooks/event_queue.py
+
+## changed
+  agent/installer/installer.iss
+  agent/installer/version_info.txt
+  agent/src/agreement_draft.py
+  agent/src/app/setup_pages.py
+  agent/src/app/validation.py
+  agent/src/consent_gate.py
+  agent/src/enrollment_controller.py
+  agent/src/ui/design/widgets.py
+  agent/tests/test_n16_shared_account.py
+  agent/tests/test_n6_final_checks.py
+  agent/tests/test_package_check.py
+  agent/tests/test_phase5_dev_stub_copy.py
+  agent/tests/test_phase5_release_identity.py
+  agent/tests/test_phase5_storage.py
+  agent/tests/test_stage42_foundations.py
+  agent/tests/test_stage42_setup.py
+  agent/tests/test_stage45_screens.py
+  agent/tests/test_startup_imports.py
+  agent/tools/installed_checks.ps1
+  agent/tools/package_check.py
+  agent/tools/read_sealed_epochs.py
+
+## new
+  agent/tests/test_credential_rules.py
+  server/__init__.py
+  server/app/__init__.py
+  server/app/api/__init__.py
+  server/app/models/__init__.py
+  server/app/schemas/__init__.py
+  server/app/services/__init__.py
+  server/app/services/credentials.py
+  server/app/services/lockouts.py
+  server/app/services/memory_store.py
+  server/app/services/recovery.py
+  server/requirements.lock
+  server/requirements.txt
+  server/tests/__init__.py
+  server/tests/test_recovery_core.py
+  shared/__init__.py
+  shared/credential_rules.py
+  shared/credential_vectors.json
+
+## removed

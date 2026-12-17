@@ -1,0 +1,13 @@
+# Security remediation 2026-10-21 (N2/C12, Policy P14): pre-commit enforcement of the ignore rules,
+# secret shapes and contact-shaped personal data. Local hook only: nothing is downloaded and no file
+# leaves the machine (P17). Enable with `pre-commit install` (an owner action; no agent installs hooks
+# or commits). This complements, and does not replace, repository secret scanning and push protection.
+repos:
+  - repo: local
+    hooks:
+      - id: guardianx-precommit-guard
+        name: GuardianX P14 guard (forbidden paths, secrets, contact-shaped data)
+        entry: python -B agent/tools/precommit_guard.py
+        language: system
+        pass_filenames: true
+        always_run: false

@@ -1,0 +1,951 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "serialNumber": "urn:uuid:c00e4091-8cba-4688-baa6-26193f7e80ec",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-10-22T17:54:22Z",
+    "component": {
+      "type": "application",
+      "bom-ref": "guardianx-agent",
+      "name": "GuardianX agent",
+      "version": "0.3.0-rc.4"
+    },
+    "properties": [
+      {
+        "name": "guardianx:label",
+        "value": "synthetic-data-only internal development build - not for participants"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pillow@13.0.0",
+      "name": "Pillow",
+      "version": "13.0.0",
+      "purl": "pkg:pypi/pillow@13.0.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "guardianx:pinned-by",
+          "value": "requirements.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/psutil@7.2.2",
+      "name": "psutil",
+      "version": "7.2.2",
+      "purl": "pkg:pypi/psutil@7.2.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988"
+        }
+      ],
+      "properties": [
+        {
+          "name": "guardianx:pinned-by",
+          "value": "requirements.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pynput@1.8.2",
+      "name": "pynput",
+      "version": "1.8.2",
+      "purl": "pkg:pypi/pynput@1.8.2",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8cc38cf13a6ab2749cb375678be8a0fd705d7ce49c8001ff5db4007a723bbef1"
+        }
+      ],
+      "properties": [
+        {
+          "name": "guardianx:pinned-by",
+          "value": "requirements.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pystray@0.19.5",
+      "name": "pystray",
+      "version": "0.19.5",
+      "purl": "pkg:pypi/pystray@0.19.5",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a0c2229d02cf87207297c22d86ffc57c86c227517b038c0d3c59df79295ac617"
+        }
+      ],
+      "properties": [
+        {
+          "name": "guardianx:pinned-by",
+          "value": "requirements.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/pyyaml@6.0.3",
+      "name": "PyYAML",
+      "version": "6.0.3",
+      "purl": "pkg:pypi/pyyaml@6.0.3",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4a2e8cebe2ff6ab7d1050ecd59c25d4c8bd7e6f400f5f82b96557ac0abafd0ac"
+        }
+      ],
+      "properties": [
+        {
+          "name": "guardianx:pinned-by",
+          "value": "requirements.lock"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:pypi/six@1.17.0",
+      "name": "six",
+      "version": "1.17.0",
+      "purl": "pkg:pypi/six@1.17.0",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+        }
+      ],
+      "properties": [
+        {
+          "name": "guardianx:pinned-by",
+          "value": "requirements.lock"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_bz2.pyd",
+      "name": "_internal/_bz2.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f0643f805a011efc704df472bb431ba231e6ae31fb7ba71328df1b6f1a9e1aa2"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_ctypes.pyd",
+      "name": "_internal/_ctypes.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f761aad10818806531aa431143b30f0d90a0a402b60f6f1c6e406fcc08f4e6b8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_decimal.pyd",
+      "name": "_internal/_decimal.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a33b1562acc8201411971f54444bd9c648f2d194d9914f0eb734904882213828"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_elementtree.pyd",
+      "name": "_internal/_elementtree.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e28d76c0accf1fb4709ed2b01bdf2ca1c6aab309cda2b9ee8cb35363caf6f5cc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_hashlib.pyd",
+      "name": "_internal/_hashlib.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "052f824d5e3a046aa401efef86307c0c7746a0d8ff85c855d4225d6fe565bb07"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_lzma.pyd",
+      "name": "_internal/_lzma.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3a0c632ba1b9bef724e87e42011942ba90b0dee1b47bcd563728899e95dcb723"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_queue.pyd",
+      "name": "_internal/_queue.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4fd91087253a1507a5e5068eb366e77826efc27a568707ed4796d638df1fcf1a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_socket.pyd",
+      "name": "_internal/_socket.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6a016011e78e2476eb19dbe7330b373b9e2c66ff6c0be9bd64ff008ee53647ef"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_sqlite3.pyd",
+      "name": "_internal/_sqlite3.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "23370d813030202ae481b114fa042ddff6edd31cdaa6bba4616718ecf0628ff4"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_tkinter.pyd",
+      "name": "_internal/_tkinter.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4795b085668e6c37f4ffa281a89aeacff871288b1a2a88365d633b37576722c7"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_uuid.pyd",
+      "name": "_internal/_uuid.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2f141001cc496ff2f462e5247276d16a4f92ff741c75c81ed4e12e16ad859b10"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_wmi.pyd",
+      "name": "_internal/_wmi.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2aec82cd41bfc201fd04143023c7493f117436041f66120ddcd4a24b131ca9db"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/_zstd.pyd",
+      "name": "_internal/_zstd.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "74f64a5d724cad1c10ca9ba579b6af198178406b0a4f061685326e79cffa3eea"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-console-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-console-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7603e172853a9711fbdc53b080432ad12984b463768dbc3aa842a26f5b26ae23"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-datetime-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-datetime-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c08be448195f46c4b423d0ce0c2cdc343e842ff1f91b16a8d3c09d5152150917"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-debug-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-debug-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b44646453584305d4edf8ab5f5d1adea6b9650bd2b75f8486fc275be52b86433"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-errorhandling-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-errorhandling-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "7388a019922e9a0a3d05a8605a5307e3141b39f7d57b7faca5d34e72adfd5fa5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-file-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-file-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "41c5c577fea3ce13d5beb64ce0920f1061f65bcf39eafa8cd3dfc09ff48bcf76"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-file-l1-2-0.dll",
+      "name": "_internal/api-ms-win-core-file-l1-2-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3e3eb284937b572d1d70ce27be77b5e02eb73704c8b50feb5eb933db1facd2fc"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-file-l2-1-0.dll",
+      "name": "_internal/api-ms-win-core-file-l2-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1ea267a2e6284f17dd548c6f2285e19f7edb15d6e737a55391140ce5cb95225e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-handle-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-handle-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "47dfbe1ecc8abc002bd52dcd5281ed7378d457789be4cb1e9bee369150d7f5c8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-heap-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-heap-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8fcc9a97a8ad3be9a8d0ce6bb502284dd145ebbe587b42cdeaa4262279517c1d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-interlocked-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-interlocked-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0dff50774693fcb71782b5e214419032a8c00b3031151d93be5c971b6f62cd45"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-libraryloader-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-libraryloader-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "de3d2c5519f74a982f06f3f3fda085571c0cdcf5ad8d2d331c79d9c92062bdc3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-localization-l1-2-0.dll",
+      "name": "_internal/api-ms-win-core-localization-l1-2-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "642b01bb93d2cb529acf56070d65aae3202fd0b48d19fd40ec6763b627bcbee6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-memory-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-memory-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "3500935e638f7d0ae2bf564bf77f9329811329261185fcdb9cd702b999889ffd"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-namedpipe-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-namedpipe-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "75652caf05e86adc88ed214fd208b4a289489cac2b28fd358e302e2e7c3c338f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-processenvironment-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-processenvironment-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "77fc9adf1a734d9717700b038b98b4337a494fc4f7e1e706c82e97dbca896fd8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-processthreads-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-processthreads-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "34f560c3e56f40db5df695c967b6e302e961085bc037bb9a1c2d2c866a9df48f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-processthreads-l1-1-1.dll",
+      "name": "_internal/api-ms-win-core-processthreads-l1-1-1.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ba9fbd3a21879614c050c86a74ad2fffc0362266d6fa7be0ef359de393136346"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-profile-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-profile-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4c425fbb8d2319d838733ab9cec63a576639192d993909e70cf84f49c107f785"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-rtlsupport-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "d9c6f93c4972db08c7888d55e8e59e8aba022d416817d65bc96e5a258c859b5f"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-string-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-string-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eadf535795df58d4f52fc6237fe46feb0f8166daca5eaaa59cec3cee50a9181d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-synch-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-synch-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9d3f803dc791d2ff2e05059f9bb9207cc8f4134e1ac05f20edd20cfadd6e72c0"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-synch-l1-2-0.dll",
+      "name": "_internal/api-ms-win-core-synch-l1-2-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a24dd6afdb4c4aa450ae4bc6a2861a49032170661b9c1f30cd0460c5dc57e0f7"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-sysinfo-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-sysinfo-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "abe4c1464b325365d38e0bc4ae729a17a7f6f7ba482935c66e6840e1b0d126c5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-timezone-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-timezone-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "00d9a7353be0a54c17e4862b86196a8b2bc6a007899fa2fbe61afd9765548068"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-core-util-l1-1-0.dll",
+      "name": "_internal/api-ms-win-core-util-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "de47c1f924dc12e41d3a123b7dcce0260e7758b90fb95ec95c270fc116fc7599"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-conio-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-conio-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "da8fd2fe08a531d2331c1fbee9f4ae9015b64f24a2654a7f82418c86b4ab6909"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-convert-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-convert-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "fb9dd774b25ab8e661c922caffb976c37a4d10a631ab65665da60016ef0c4d7c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-environment-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-environment-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "4bb9d36e0e034652f2331ddb43ee061608f436cbc9e5771b4d27b28fa10f5248"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-filesystem-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-filesystem-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e13edab280e7b3410d7f4ce30a8e8cae64f38652d770fc3bf223206f0c57aaa5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-heap-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6a24e9cfb0efd9e1b90053d4ebd87fc35144e61ae3f6555c7d400542d648e2b5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-locale-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-locale-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e0e02ea6c17da186e25e352b78c80b1b3511b5c1590e5ba647b14a7b384af0f8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-math-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-math-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "18a827b01de7b1a3d5c8d17b79ad2462a90308124448a9b8c47eccda39c3a095"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-process-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-process-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "28257cc063431f78284335ce3002ffb71b75c1e7ccabf5417bb42392c35564b4"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-runtime-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6254fd07ace88685112e3a7b73676aabf13a1b1bc30c55dd976b34fea12b7f1d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-stdio-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-stdio-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bd9a5d4554ef1a374257e8dd9436d89f686006ed1fd1cc44364b237bf5b795ff"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-string-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-string-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c56a2ee0cc6dc1e7283b9bda8b7b2dba957329cb4bc9aca4cd99f88e108f9c04"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-time-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-time-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ce9a8e18923d12e2f62ce2a20693113000fc361cc816773037c155c273b99e7c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/api-ms-win-crt-utility-l1-1-0.dll",
+      "name": "_internal/api-ms-win-crt-utility-l1-1-0.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2c80280e51c242466e10a36a0bf2a341607983b6f6648f93b0718b34ab5285c5"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/libcrypto-3.dll",
+      "name": "_internal/libcrypto-3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "e03dd02fdcfb791981c9962827cfcf495f2a47a514c1526efb57f847a9df514a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/libffi-8.dll",
+      "name": "_internal/libffi-8.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/PIL/_avif.cp314-win_amd64.pyd",
+      "name": "_internal/PIL/_avif.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5a11e1e5a381572355e3ecbcf65ff5a9f4a9876f65c7264a530a3b4d08fbe9e6"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/PIL/_imaging.cp314-win_amd64.pyd",
+      "name": "_internal/PIL/_imaging.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9ca27b1a45178437d9b57e0d3024ed535226f5150ff16fd2363d90171856f0d8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/PIL/_imagingcms.cp314-win_amd64.pyd",
+      "name": "_internal/PIL/_imagingcms.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "358c2378268f96e283c590e45a4c8864df0f5400814f1b84e555336a15484ee3"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/PIL/_imagingft.cp314-win_amd64.pyd",
+      "name": "_internal/PIL/_imagingft.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "c999b975a2504bd79543167d9bf3b777041983296c49ab2b8b69328c2a002fe9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/PIL/_imagingtk.cp314-win_amd64.pyd",
+      "name": "_internal/PIL/_imagingtk.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "b4e95439db8008cdede934b11ae8984b48ebf658140cb243d48fe5751dd7b96e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/PIL/_webp.cp314-win_amd64.pyd",
+      "name": "_internal/PIL/_webp.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0a52c832b08413721f0bb09b7bdd496ef7b10e5e22a27e64a756f7daa184b425"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/psutil/_psutil_windows.pyd",
+      "name": "_internal/psutil/_psutil_windows.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "0035450801bd7d938e9e146c5ec28e619cb5a5f4a18cdc53ac7e9734c7f94f78"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/pyexpat.pyd",
+      "name": "_internal/pyexpat.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "489ec5678cf44e878ce72a84a9149d67dbe926bdcf8d337ee8fd06b04b3f994b"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/python3.dll",
+      "name": "_internal/python3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "27972cedfa8ca9f6835a2cbbff95336b15773a05b10067e3b084409095341068"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/python314.dll",
+      "name": "_internal/python314.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "f1722bd369d79fecbc85f3ed2790c30c330b9413fd74332f95b086e60dfacc2a"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/select.pyd",
+      "name": "_internal/select.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "5c4103eef14aebd195425d42196895ffb87bf6a25ab4651242bebf0a6b25cf1d"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/sqlite3.dll",
+      "name": "_internal/sqlite3.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "bb00c81138ad27581bee5f37aa0a225e22baee0ef67ad92f5726081c7140bfc9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/tcl86t.dll",
+      "name": "_internal/tcl86t.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "a308beae8555cff5ac2aff7eaf0aef40b5fe173f047e246dc49da9a4d3ef62f9"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/tk86t.dll",
+      "name": "_internal/tk86t.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "20f4876506bce7f89e53570e64fd1dce30a64548326b45f372871c7019560df4"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/ucrtbase.dll",
+      "name": "_internal/ucrtbase.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "8a91052ef261b5fbf3223ae9ce789af73dfe1e9b0ba5bdbc4d564870a24f2bae"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/unicodedata.pyd",
+      "name": "_internal/unicodedata.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "552317719cb70d92b73d9cd0d54c314ebab2f4dd1c468221e49c3190f24a4e7e"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/VCRUNTIME140.dll",
+      "name": "_internal/VCRUNTIME140.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "052ad6a20d375957e82aa6a3c441ea548d89be0981516ca7eb306e063d5027f4"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/VCRUNTIME140_1.dll",
+      "name": "_internal/VCRUNTIME140_1.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6a99bc0128e0c7d6cbbf615fcc26909565e17d4ca3451b97f8987f9c6acbc6c8"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/yaml/_yaml.cp314-win_amd64.pyd",
+      "name": "_internal/yaml/_yaml.cp314-win_amd64.pyd",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ef5cde08b05f7c8222a458fa49ca5ec891e54d4c721ffdbe1d6a609e26a26718"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:_internal/zlib1.dll",
+      "name": "_internal/zlib1.dll",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1dd27f0411ebb31bd148a61589cee254410915f1e6c37aa3ffa52fac71a5426c"
+        }
+      ]
+    },
+    {
+      "type": "file",
+      "bom-ref": "file:GuardianX.exe",
+      "name": "GuardianX.exe",
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "ffe2537b1374cc5cf418e847f717f99a44ed91efab6c15b11c6d13fc0f165a11"
+        }
+      ]
+    }
+  ]
+}

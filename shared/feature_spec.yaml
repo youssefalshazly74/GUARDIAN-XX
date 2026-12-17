@@ -1,0 +1,138 @@
+# GuardianX Stage 1 — canonical feature definitions
+#
+# This file is Build Spec §06 in machine-readable form, and it is the SINGLE
+# source of truth for units and bounds. Per Build Spec §01, both the agent
+# (what it computes and sends) and the server (what it validates on ingest)
+# read from this file rather than hardcoding the same numbers twice — two
+# independently-maintained copies of "WPM must be 0-220" is how they drift.
+#
+# 12 features. Each is its own value, never bundled with another:
+# click_rate_single and click_rate_double are two features, not one;
+# typing_wpm and typing_error_rate are two features, not one.
+#
+# KNOWN TENSION, unresolved, flagged for Phase 3 (see PHASE_LOG.md):
+#   active_time_s and mouse_idle_s carry a literal max of 60, which is only
+#   correct while EPOCH_LENGTH_SECONDS == 60. Build Spec §08 states that value
+#   is "config, not constant" and is A/B'd at 30/60/120 during the Phase 7
+#   pilot. At a 120s epoch these bounds would reject valid rows. The bounds are
+#   transcribed here exactly as §06 states them — NOT silently generalised to
+#   EPOCH_LENGTH_SECONDS, because §06 is the contract and changing a bound is
+#   not an implementation detail. Resolve before Phase 3 wires validation.
+
+spec_version: 1
+source: build_spec.html §06
+epoch_length_seconds_assumed_by_bounds: 60
+
+features:
+
+  - name: click_rate_single
+    unit: clicks_per_epoch
+    type: integer
+    min: 0
+    max: null
+    nullable: false
+    source: clicks classified non-double by the §07 double-click classifier
+
+  - name: click_rate_double
+    unit: pairs_per_epoch
+    type: integer
+    min: 0
+    max: null
+    nullable: false
+    source: §07 double-click classifier
+
+  - name: scroll_px_s
+    unit: px_per_s
+    type: float
+    min: 0
+    max: null
+    nullable: false
+    source: "sum over the epoch of (|dx| + |dy|) wheel notches, times pixels_per_notch() (lines x NOMINAL_LINE_HEIGHT_PX, or one screen height for WHEEL_PAGESCROLL), divided by epoch active seconds; see Build Spec §09 dated note 2026-09-07 on the notches-to-pixels conversion"
+
+  - name: typing_wpm
+    unit: words_per_min
+    type: float
+    min: 0
+    max: 220
+    nullable: false
+    source: §07 WPM formula, auto-repeat keydowns excluded upstream
+
+  - name: typing_error_rate
+    unit: ratio
+    type: float
+    min: 0
+    max: 1
+    nullable: false
+    source: (backspace presses + delete presses) / total keystrokes
+
+  - name: active_time_s
+    unit: seconds
+    type: float
+    min: 0
+    max: 60
+    nullable: false
+    source: seconds within the epoch containing any input event
+
+  - name: ram_pct
+    unit: pct_of_system_ram
+    type: float
+    min: 0
+    max: 100
+    nullable: true
+    tentative: true
+    source: >-
+      foreground app working set only, as a percentage of total system RAM;
+      the collector's own process is always excluded from its own measurement
+
+  - name: app_category
+    unit: enum
+    type: enum
+    values: [browser, ide, office, comms, other]
+    nullable: false
+    source: foreground process name mapped via a static lookup table
+
+  - name: app_state
+    unit: enum
+    type: enum
+    values: [active, idle]
+    nullable: false
+    source: idle if no input for more than 5s while this app is foreground
+
+  - name: keyboard_latency_ms
+    unit: ms
+    type: float
+    min: 0
+    max: null
+    # NULLABLE, per Build Spec §02's DDL: `keyboard_latency_ms REAL CHECK
+    # (keyboard_latency_ms >= 0)` carries no NOT NULL, while every other
+    # feature column in that table states NOT NULL explicitly — so the
+    # omission is deliberate. §06's table does not annotate it either way.
+    # Where the two disagree the DDL is the more specific statement.
+    #
+    # It matters: an epoch with no completed key presses has no latency to
+    # report. Writing 0.0 would be a measurement claiming instantaneous
+    # keypresses, and it would drag session_summary.avg_keyboard_latency_ms
+    # toward zero. NULL is excluded from SQL AVG(); a false zero is not.
+    nullable: true
+    source: >-
+      mean of (key-up time - key-down time) over the epoch, auto-repeat
+      keydowns excluded upstream
+
+  - name: mouse_idle_s
+    unit: seconds
+    type: float
+    min: 0
+    max: 60
+    nullable: false
+    source: longest gap with zero pointer movement within the epoch
+
+  - name: heatmap_grid
+    unit: sparse_map
+    type: sparse_map
+    cell_index_min: 0
+    cell_index_max: 99
+    nullable: false
+    source: >-
+      §07 10x10 relative grid binning, sparse-encoded — only non-zero cells
+      are serialised. Relative cells, never raw pixels, so two different
+      screen resolutions produce comparable values.

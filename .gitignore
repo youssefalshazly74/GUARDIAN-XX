@@ -1,0 +1,41 @@
+# Real configuration — contains a live SESSION_SECRET and PII_ENCRYPTION_KEY.
+# Only .env.example belongs in version control.
+.env
+
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+
+# Local agent buffer (Phase 1) — participant data, never committed.
+*.sqlite
+*.sqlite3
+
+# Security remediation 2026-10-21 (N2/C12, Policy P14): "Ignore rules SHALL cover
+# .env*, *.sqlite*, *.log, *.csv, *.exe, release/, dist/ and tooling folders,
+# enforced by pre-commit hooks." The rules above are kept; these complete the list.
+# The pre-commit hook (.pre-commit-config.yaml -> agent/tools/precommit_guard.py)
+# refuses the same paths even if a rule here is bypassed with `git add -f`.
+.env*
+!.env.example
+*.sqlite*
+*.db
+*.log
+*.csv
+*.exe
+*.reg
+release/
+VM_FILES/
+gitest/
+step4b_SN01_WORKING/
+# Tooling folders (agent sessions and their evidence hold copies of real data).
+.claude/
+.venv/
+venv/
+.mypy_cache/
+.ruff_cache/
+# Local n8n uploader config & ready-to-import workflow containing live secrets
+n8n/n8n_upload_config.json
+n8n/*_ready.json

@@ -1,0 +1,37 @@
+# GuardianX -- build environment (runtime + PyInstaller toolchain)
+# Security remediation 2026-10-21 (finding N13; Policy P14 "All dependencies, including transitive ones, SHALL be
+# pinned with hashes"). Generated from the wheels actually downloaded for Windows x64 / CPython 3.14 (the only
+# supported platform); each hash is the SHA-256 of that wheel. Install with:
+#     python -m pip install --require-hashes -r requirements-build.lock
+# requirements.txt stays the human-readable list of direct dependencies; this file is what an install uses.
+
+altgraph==0.17.5 \
+    --hash=sha256:f3a22400bce1b0c701683820ac4f3b159cd301acab067c51c653e06961600597    # altgraph-0.17.5-py2.py3-none-any.whl
+packaging==26.3 \
+    --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c    # packaging-26.3-py3-none-any.whl
+pefile==2024.8.26 \
+    --hash=sha256:76f8b485dcd3b1bb8166f1128d395fa3d87af26360c2358fb75b80019b957c6f    # pefile-2024.8.26-py3-none-any.whl
+Pillow==13.0.0 \
+    --hash=sha256:f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a    # pillow-13.0.0-cp314-cp314-win_amd64.whl
+psutil==7.2.2 \
+    --hash=sha256:eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988    # psutil-7.2.2-cp37-abi3-win_amd64.whl
+pyinstaller==6.22.3 \
+    --hash=sha256:500bd58c7bf7e584a8435adccbd763a0b918d5c12b08d74ff50fd79b2915458b    # pyinstaller-6.22.3-py3-none-win_amd64.whl
+pyinstaller-hooks-contrib==2026.8 \
+    --hash=sha256:6d21d65323ea4467753afc21f52d7d0e69416ae8101dd88269bf273ad48db084    # pyinstaller_hooks_contrib-2026.8-py3-none-any.whl
+pynput==1.8.2 \
+    --hash=sha256:8cc38cf13a6ab2749cb375678be8a0fd705d7ce49c8001ff5db4007a723bbef1    # pynput-1.8.2-py2.py3-none-any.whl
+PySide6_Essentials==6.12.0 \
+    --hash=sha256:c9a95102aa23c1f86516a30d5a9be37552d324eee7e567eb7508973f1218cb42    # pyside6_essentials-6.12.0-cp310-abi3-win_amd64.whl
+pystray==0.19.5 \
+    --hash=sha256:a0c2229d02cf87207297c22d86ffc57c86c227517b038c0d3c59df79295ac617    # pystray-0.19.5-py2.py3-none-any.whl
+pywin32-ctypes==0.2.3 \
+    --hash=sha256:8a1513379d709975552d202d942d9837758905c8d01eb82b8bcc30918929e7b8    # pywin32_ctypes-0.2.3-py3-none-any.whl
+PyYAML==6.0.3 \
+    --hash=sha256:4a2e8cebe2ff6ab7d1050ecd59c25d4c8bd7e6f400f5f82b96557ac0abafd0ac    # pyyaml-6.0.3-cp314-cp314-win_amd64.whl
+setuptools==84.1.0 \
+    --hash=sha256:5231689c6ac8156cd155cfb98c3fd6fb252c3e7e9bd3d78b64d3c55f132624c9    # setuptools-84.1.0-py3-none-any.whl
+shiboken6==6.12.0 \
+    --hash=sha256:a1906cb8116869178c64b6bab52623bbc8b4ceed7b30bfc3c9aa0f6e67f6438e    # shiboken6-6.12.0-cp310-abi3-win_amd64.whl
+six==1.17.0 \
+    --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274    # six-1.17.0-py2.py3-none-any.whl

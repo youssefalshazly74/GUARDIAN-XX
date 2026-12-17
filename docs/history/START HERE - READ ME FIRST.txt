@@ -1,0 +1,67 @@
+================================================================
+ GuardianX - how to run the two tests
+================================================================
+
+Do these five steps in order. Step 2 is the one people skip, and
+it is the reason the launchers show a security warning.
+
+
+STEP 1 - EXTRACT THIS ZIP FIRST
+   Right-click GuardianX-Tester-Package.zip  ->  Extract All...
+   Do NOT open the zip and double-click files inside it. Windows
+   runs those from a hidden temporary folder where the program
+   cannot find its own files, and it will look like a crash.
+
+
+STEP 2 - UNBLOCK THE ZIP BEFORE EXTRACTING  (do this at step 1)
+   Right-click the .zip  ->  Properties  ->  tick "Unblock"  ->  OK
+   Windows tags anything downloaded from the internet, which is why
+   you get "The publisher could not be verified" on every file.
+   Unblocking the ZIP clears the tag for everything inside it at once.
+   If you already extracted, delete the folder, unblock the zip, and
+   extract again - it is faster than unblocking each file.
+
+
+STEP 3 - INSTALL PYTHON  (skip if you already have it)
+   https://www.python.org/downloads/
+   On the FIRST screen of the installer, tick:
+        [x] Add python.exe to PATH
+   That checkbox is easy to miss and nothing works without it.
+
+
+STEP 4 - RUN SETUP, ONCE
+   Double-click:  SETUP - First Time On This Laptop.bat
+   Takes about a minute. It installs three libraries and then checks
+   they actually load.
+
+
+STEP 5 - RUN THE TWO TESTS
+   TEST Phase 0 - Sensor Accuracy.bat
+       ~10 minutes. You need to be at the keyboard with a phone
+       stopwatch. It tells you exactly what to type and when.
+       If you mess up one routine you can redo just that one.
+
+   TEST Phase 1 - Agent Overhead.bat
+       ~10 minutes. Nothing to do - start it and use the laptop
+       normally. Browse, type, switch windows.
+
+
+WHAT TO SEND BACK
+   C:\Users\<your name>\.guardianx\phase0_gate_results.txt
+   C:\Users\<your name>\.guardianx\phase1_gate_results.txt
+
+   These hold measurements only. Nothing you type is recorded in
+   them, and nothing is sent anywhere over the internet.
+
+   Send them EVEN IF IT SAYS FAILED. A failing number is a real
+   result and is more useful than no number.
+
+
+IF SOMETHING GOES WRONG
+   The launchers write a file to your Desktop called
+        GuardianX-problem-report.txt
+   Send that. It says exactly what was missing.
+
+   The window closing after "Press any key to continue" is NOT a
+   crash - that is just the window closing. Read the message above
+   that line, or send the problem report file.

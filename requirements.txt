@@ -1,0 +1,27 @@
+# GuardianX Stage 1 — Python dependencies.
+#
+# The stack is fixed by Agent Briefing §7 (Python agent: pynput/psutil ->
+# FastAPI + PostgreSQL -> Jinja2 + HTMX admin). Only what is actually imported
+# today is pinned here; server dependencies are added by Phase 3, when there is
+# server code that needs them.
+#
+# Versions are the ones actually installed and tested against, read from the
+# environment rather than written from memory.
+#
+# Security remediation 2026-10-21 (finding N13, Policy P14): installs use the hash-pinned lock files
+# (requirements.lock = runtime, requirements-build.lock = build, requirements-dev.lock = tests), which pin every
+# transitive package with its SHA-256; this file stays the readable list of direct dependencies.
+
+# --- agent (Phases 0-2) ---
+pynput==1.8.2        # OS-level keyboard/mouse hooks (WH_KEYBOARD_LL / WH_MOUSE_LL)
+psutil==7.2.2        # foreground process inspection + system RAM for ram_pct
+PyYAML==6.0.3        # reads shared/feature_spec.yaml, the §06 source of truth
+pystray==0.19.5       # Phase 1 system-tray icon
+Pillow==13.0.0       # renders the tray icon image (pystray dependency). 2026-10-21 (N13): 12.1.0 had 27 known
+                     # advisories (pip-audit); 13.0.0 is the lowest version that clears all of them
+PySide6-Essentials==6.12.0  # the Qt/QML window (gx_qt, GX_UI=new; owner directive 2026-11-15); pulls shiboken6
+                            # 6.12.0. Essentials only: the PySide6 meta-package adds Qt WebEngine and other modules
+                            # this project does not use
+
+# --- development ---
+pytest==9.0.3        # 2026-10-21 (N13): 9.0.2 had one known advisory (pip-audit)

@@ -1,0 +1,3 @@
+# GuardianX server reference core -- direct dependencies (readable list; installs use server/requirements.lock).
+# The core in server/app/services/ is a reference implementation of the account-recovery controls, not a running server.
+argon2-cffi==25.1.0     # Argon2id for passwords and recovery answers (Policy P06; RFC 9106 low-memory profile by default)

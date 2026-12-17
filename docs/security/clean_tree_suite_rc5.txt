@@ -1,0 +1,58 @@
+Clean-environment run on the trial handoff tree (scratch copy made by make_handoff_tree.py from the rc.5 source; the final tree differs from it only in documents and the generated artifact). Interpreter: base python -s (no user site); only the 16 hash-locked packages in deps/; no-hook plugin; throw-away profile.
+Command: python -s -B -m pytest agent/tests server/tests -q -p no:cacheprovider -p nohook_plugin -rs -o faulthandler_timeout=120
+
+........................................................................ [  2%]
+........................................................................ [  5%]
+..........s............................................................. [  8%]
+........................................................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+............s............s.............................................. [ 29%]
+......s..............................s.sss.............................. [ 32%]
+.....................................ss................................. [ 35%]
+.......................ss............................................... [ 38%]
+........................................................................ [ 41%]
+........................................................................ [ 44%]
+........................................................................ [ 47%]
+........................................................................ [ 50%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+........................................................................ [ 64%]
+........................................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 73%]
+........................................................................ [ 76%]
+........................................................................ [ 79%]
+........................................................................ [ 82%]
+........................................................................ [ 85%]
+........................................................................ [ 88%]
+.................ssssssssssssssssssssss.sssssssssssssssssssss........... [ 91%]
+.sss.................................................................... [ 94%]
+........................................................................ [ 97%]
+.......................................................................  [100%]
+[nohook plugin] inert listeners constructed instead of OS hooks: {'keyboard': 274, 'mouse': 127}
+[nohook plugin] refused opens of the project-root .env: 0
+=========================== short test summary info ===========================
+SKIPPED [1] agent\tests\test_n5_integrity.py:14: could not import 'cryptography.hazmat.primitives.asymmetric.ec': No module named 'cryptography'
+SKIPPED [1] agent\tests\test_buffer_migration.py:797: rc.2 evidence not present
+SKIPPED [1] agent\tests\test_local_sessions.py:165: the confirmed UXD-2 artwork folder is not on this machine
+SKIPPED [1] agent\tests\test_manifest_signing.py:53: could not import 'cryptography.hazmat.primitives.asymmetric.ec': No module named 'cryptography'
+SKIPPED [1] agent\tests\test_n4_primitives.py:37: could not import 'cryptography.hazmat.primitives.ciphers.aead': No module named 'cryptography'
+SKIPPED [4] agent\tests\test_n6_final_checks.py:119: this Windows session's text-input service does not return from SetFocus on a password control (an environment fault, reproduced without GuardianX code): the real-control check was SKIPPED, not passed
+SKIPPED [1] agent\tests\test_no_real_contacts.py:38: Build 4's archive is not on this machine; the shape-based scan below still runs
+SKIPPED [1] agent\tests\test_no_real_contacts.py:48: Build 4's archive is not on this machine
+SKIPPED [1] agent\tests\test_package_check.py:105: Build 4's archive is not on this machine
+SKIPPED [1] agent\tests\test_package_check.py:119: Build 4's archive is not on this machine
+SKIPPED [1] agent\tests\test_stage45_screens.py:53: the confirmed UXD-2 artwork folder is not on this machine
+SKIPPED [9] agent\tests\test_stage45_screens.py:62: the confirmed UXD-2 artwork folder is not on this machine
+SKIPPED [12] agent\tests\test_stage45_screens.py:72: the confirmed UXD-2 artwork folder is not on this machine
+SKIPPED [1] agent\tests\test_stage45_screens.py:87: the confirmed UXD-2 artwork folder is not on this machine
+SKIPPED [20] agent\tests\test_stage45_screens.py:98: the confirmed UXD-2 artwork folder is not on this machine
+SKIPPED [3] agent\tests\test_stage45_screens.py:380: the confirmed UXD-2 artwork folder is not on this machine
+2389 passed, 59 skipped in 372.92s (0:06:12)
+exit=0

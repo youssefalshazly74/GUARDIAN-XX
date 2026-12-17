@@ -1,0 +1,42 @@
+# GuardianX -- development / test environment (runtime + pytest)
+# Security remediation 2026-10-21 (finding N13; Policy P14 "All dependencies, including transitive ones, SHALL be
+# pinned with hashes"). Generated from the wheels actually downloaded for Windows x64 / CPython 3.14 (the only
+# supported platform); each hash is the SHA-256 of that wheel. Install with:
+#     python -m pip install --require-hashes -r requirements-dev.lock
+# requirements.txt stays the human-readable list of direct dependencies; this file is what an install uses.
+
+# 2026-10-23: the four packages below (argon2-cffi and its dependencies) are for the SERVER reference core in server/ and
+# its tests (Argon2id, Policy P06). The client never imports them and the package check asserts they are not in the client
+# build. Hashes verified against the digests PyPI publishes for the same wheel files.
+argon2-cffi==25.1.0 \
+    --hash=sha256:fdc8b074db390fccb6eb4a3604ae7231f219aa669a2652e0f20e16ba513d5741    # argon2_cffi-25.1.0-py3-none-any.whl
+argon2-cffi-bindings==26.1.0 \
+    --hash=sha256:2c36ff87b5dfaa477d0bd51e9d7f6abdae7c8955d2983c97419085d842154b3e    # argon2_cffi_bindings-26.1.0-cp310-abi3-win_amd64.whl
+cffi==2.1.1 \
+    --hash=sha256:3222ba5d678f80a030e6afbcc33dc1ae5cb45facabb61cee2c7016b8432fde48    # cffi-2.1.1-cp314-cp314-win_amd64.whl
+colorama==0.4.6 \
+    --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6    # colorama-0.4.6-py2.py3-none-any.whl
+iniconfig==2.3.0 \
+    --hash=sha256:f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12    # iniconfig-2.3.0-py3-none-any.whl
+packaging==26.3 \
+    --hash=sha256:d7193f7c8e4e93f444fde0262bf90af30e16fa0ad0ad44cb553c87339b23cd1c    # packaging-26.3-py3-none-any.whl
+Pillow==13.0.0 \
+    --hash=sha256:f7cbb7a64e7ec664775195e4f81923bc8a93d9451b963f844e59118f63147a7a    # pillow-13.0.0-cp314-cp314-win_amd64.whl
+pluggy==1.6.0 \
+    --hash=sha256:e920276dd6813095e9377c0bc5566d94c932c33b27a3e3945d8389c374dd4746    # pluggy-1.6.0-py3-none-any.whl
+psutil==7.2.2 \
+    --hash=sha256:eb7e81434c8d223ec4a219b5fc1c47d0417b12be7ea866e24fb5ad6e84b3d988    # psutil-7.2.2-cp37-abi3-win_amd64.whl
+pycparser==3.12 \
+    --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e    # pycparser-3.12-py3-none-any.whl
+Pygments==2.20.0 \
+    --hash=sha256:81a9e26dd42fd28a23a2d169d86d7ac03b46e2f8b59ed4698fb4785f946d0176    # pygments-2.20.0-py3-none-any.whl
+pynput==1.8.2 \
+    --hash=sha256:8cc38cf13a6ab2749cb375678be8a0fd705d7ce49c8001ff5db4007a723bbef1    # pynput-1.8.2-py2.py3-none-any.whl
+pystray==0.19.5 \
+    --hash=sha256:a0c2229d02cf87207297c22d86ffc57c86c227517b038c0d3c59df79295ac617    # pystray-0.19.5-py2.py3-none-any.whl
+pytest==9.0.3 \
+    --hash=sha256:2c5efc453d45394fdd706ade797c0a81091eccd1d6e4bccfcd476e2b8e0ab5d9    # pytest-9.0.3-py3-none-any.whl
+PyYAML==6.0.3 \
+    --hash=sha256:4a2e8cebe2ff6ab7d1050ecd59c25d4c8bd7e6f400f5f82b96557ac0abafd0ac    # pyyaml-6.0.3-cp314-cp314-win_amd64.whl
+six==1.17.0 \
+    --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274    # six-1.17.0-py2.py3-none-any.whl

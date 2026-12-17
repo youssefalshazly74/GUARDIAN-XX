@@ -1,0 +1,322 @@
+{
+  "mutants": 37,
+  "killed": 36,
+  "survivors": [
+    "S14 a failed try during a cooldown is still counted"
+  ],
+  "mirror_restored_byte_exact_to_its_snapshot": true,
+  "final_mirror_suite_green": true,
+  "applied_to": "scratch mirror only (repository never modified)",
+  "results": [
+    {
+      "mutant": "P1 the number is no longer required",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "P2 the symbol is no longer required",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "P3 the minimum length drops from 15 to 14",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "P4 the maximum length is no longer enforced",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "P5 invisible and control characters are accepted",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "P6 the participant's own words are accepted",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "P7 the NFKC normalisation of passwords is dropped",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "P8 a space counts as a symbol",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "P9 the client ignores the name and email when judging a password",
+      "file": "agent/src/app/validation.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py",
+        "agent/tests/test_stage42_setup.py",
+        "agent/tests/test_stage42_foundations.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "P10 the account page does not pass the name and email",
+      "file": "agent/src/app/setup_pages.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py",
+        "agent/tests/test_stage42_setup.py",
+        "agent/tests/test_stage42_foundations.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q1 answers are compared without NFKC",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q2 spaces are kept inside an answer",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q3 the 4-character minimum is counted before normalising",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q4 an answer may be the password, the name or the email",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q5 an answer may be part of its own question",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q6 two identical answers are accepted",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q7 two identical questions are accepted",
+      "file": "shared/credential_rules.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q8 the enroll payload omits the questions",
+      "file": "agent/src/enrollment_controller.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py",
+        "agent/tests/test_stage42_setup.py",
+        "agent/tests/test_stage42_foundations.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q9 answers are not cleared once the enroll call returns",
+      "file": "agent/src/enrollment_controller.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py",
+        "agent/tests/test_stage42_setup.py",
+        "agent/tests/test_stage42_foundations.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q10 an answer is left in a Tk variable when the page is left",
+      "file": "agent/src/app/setup_pages.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py",
+        "agent/tests/test_stage42_setup.py",
+        "agent/tests/test_stage42_foundations.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q11 Review no longer re-checks the recovery answers",
+      "file": "agent/src/app/validation.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py",
+        "agent/tests/test_stage42_setup.py",
+        "agent/tests/test_stage42_foundations.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "Q12 the account page skips the recovery page",
+      "file": "agent/src/app/setup_pages.py",
+      "tests": [
+        "agent/tests/test_credential_rules.py",
+        "agent/tests/test_stage42_setup.py",
+        "agent/tests/test_stage42_foundations.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S1 the pepper is not applied",
+      "file": "server/app/services/credentials.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S2 a password hash can be accepted as an answer hash",
+      "file": "server/app/services/credentials.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S3 verification stops at the first wrong answer",
+      "file": "server/app/services/recovery.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S4 an unknown email costs less than a known one",
+      "file": "server/app/services/recovery.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S5 a cooldown can grow without limit",
+      "file": "server/app/services/lockouts.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S6 a correct answer is accepted during a cooldown",
+      "file": "server/app/services/recovery.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S7 a grant can be used twice",
+      "file": "server/app/services/recovery.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S8 a grant never expires",
+      "file": "server/app/services/recovery.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S9 a reset does not end existing sessions",
+      "file": "server/app/services/memory_store.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S10 a weak new password is accepted",
+      "file": "server/app/services/recovery.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S11 the grant is stored in clear",
+      "file": "server/app/services/recovery.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S12 an answer reaches the log",
+      "file": "server/app/services/recovery.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S13 the admin reset is not audited first",
+      "file": "server/app/services/recovery.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    },
+    {
+      "mutant": "S14 a failed try during a cooldown is still counted",
+      "file": "server/app/services/recovery.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "SURVIVED"
+    },
+    {
+      "mutant": "S15 questions can be set twice",
+      "file": "server/app/services/recovery.py",
+      "tests": [
+        "server/tests/test_recovery_core.py"
+      ],
+      "result": "KILLED"
+    }
+  ]
+}

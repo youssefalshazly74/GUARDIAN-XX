@@ -1,0 +1,11 @@
+﻿Read-only scan of the existing private repository seifalaa111/GuardianX_GradProject (default branch docs/organize-data-collection-system), cloned into a scratch folder on 2026-10-23.
+Method: every commit's tree was read blob by blob (scan_remote_history.py, scratch); the removed Build 4 contact details were loaded at run time from the immutable Build 4 archive and kept in memory only. Only counts and relative file names are printed.
+Repository visibility at the time: PRIVATE (gh repo view). Commits: 2 (2026-10-09). Content root: 'Data Collection System/'. A .gitattributes with '* -text' keeps every file byte-exact (mixed LF/CRLF by design).
+
+needles loaded: 6 strong, 4 single-word (not printed)
+commits: 2
+7775d03f: full-value contact hits in 0 files; single-word hits in 9 files; secret-shaped assignments in 1 files; private-key blocks in 0 files
+    secret-shaped: Data Collection System/agent/tests/test_secrets_leak.py
+181e9459: full-value contact hits in 0 files; single-word hits in 8 files; secret-shaped assignments in 1 files; private-key blocks in 0 files
+    secret-shaped: Data Collection System/agent/tests/test_secrets_leak.py
+any real .env path in any commit: none

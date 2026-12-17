@@ -1,0 +1,14 @@
+# GuardianX server reference core -- hash-pinned dependencies (2026-10-23; finding N13, Policy P14 "All dependencies,
+# including transitive ones, SHALL be pinned with hashes"). Generated from the wheels downloaded for Windows x64 /
+# CPython 3.14 and checked against the digests PyPI publishes for the same files. Install with:
+#     python -m pip install --require-hashes -r server/requirements.lock
+# The reference core (server/app/services/) is NOT a running server and the Windows client never imports any of this.
+
+argon2-cffi==25.1.0 \
+    --hash=sha256:fdc8b074db390fccb6eb4a3604ae7231f219aa669a2652e0f20e16ba513d5741    # argon2_cffi-25.1.0-py3-none-any.whl
+argon2-cffi-bindings==26.1.0 \
+    --hash=sha256:2c36ff87b5dfaa477d0bd51e9d7f6abdae7c8955d2983c97419085d842154b3e    # argon2_cffi_bindings-26.1.0-cp310-abi3-win_amd64.whl
+cffi==2.1.1 \
+    --hash=sha256:3222ba5d678f80a030e6afbcc33dc1ae5cb45facabb61cee2c7016b8432fde48    # cffi-2.1.1-cp314-cp314-win_amd64.whl
+pycparser==3.12 \
+    --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e    # pycparser-3.12-py3-none-any.whl

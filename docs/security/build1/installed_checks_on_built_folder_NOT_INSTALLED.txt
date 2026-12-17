@@ -1,0 +1,15 @@
+﻿GuardianX installed checks 2026-10-23 17:45 version 0.3.0-rc.5
+program manifest SHA-256 (names the build): f8dfc49f3c13cb785746c5c1bca27c85b264ea3aa46ad768a59dc5f95217b680
+I1  PASS  GuardianX.exe is installed
+I2  PASS  executable version is 0.3.0-rc.5
+I3  PASS  signed program manifest and signature are present
+I6  PASS  the signed manifest is the one of the expected build
+I4  PASS  1005 installed files match the package manifest; no unlisted program file
+I5  FAIL  uninstall entry version is '0.3.0-rc.3'
+S1  FAIL  startup value is not the bare quoted executable path
+D1  NA    no data folder yet: launch GuardianX once and run a short session first
+D2  NA    no data folder yet: launch GuardianX once and run a short session first
+D3  NA    no data folder yet: launch GuardianX once and run a short session first
+D4  NA    no data folder yet: launch GuardianX once and run a short session first
+D5  NA    no data folder yet: launch GuardianX once and run a short session first
+PASS=5 FAIL=2 WARN=0 NA=5

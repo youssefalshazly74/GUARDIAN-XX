@@ -1,0 +1,436 @@
+<title>GuardianX Rollout Plan</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@18..144,400;18..144,500;18..144,600&display=swap">
+<style>
+  :root{
+    --ink-900:#14212b; --ink-700:#2c3e4c; --ink-600:#46586b; --ink-400:#7c8fa0;
+    --surface-0:#f2f4f3; --surface-1:#e3e8e6; --surface-2:#d3dbd8; --line:#c3cdc9;
+    --accent:#2f7d6b; --accent-strong:#1b5648; --accent-soft:#dbe8e4;
+    --warn:#a3711f; --warn-soft:#f2e6d3;
+    --crit:#a3402f; --crit-soft:#f3ded9;
+    --shadow: 0 1px 2px rgba(20,33,43,.06), 0 8px 24px -12px rgba(20,33,43,.18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink-900:#e6ede9; --ink-700:#c7d3cd; --ink-600:#9fb0a8; --ink-400:#6d8079;
+      --surface-0:#101a17; --surface-1:#182422; --surface-2:#20302c; --line:#2b3a35;
+      --accent:#57c2a6; --accent-strong:#8ddcc6; --accent-soft:#1c3a32;
+      --warn:#d9a24e; --warn-soft:#332a17;
+      --crit:#e08370; --crit-soft:#3a2320;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink-900:#e6ede9; --ink-700:#c7d3cd; --ink-600:#9fb0a8; --ink-400:#6d8079;
+    --surface-0:#101a17; --surface-1:#182422; --surface-2:#20302c; --line:#2b3a35;
+    --accent:#57c2a6; --accent-strong:#8ddcc6; --accent-soft:#1c3a32;
+    --warn:#d9a24e; --warn-soft:#332a17;
+    --crit:#e08370; --crit-soft:#3a2320;
+    color-scheme: dark;
+  }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } *{ animation-duration:.001ms !important; transition-duration:.001ms !important; } }
+  body{ margin:0; background:var(--surface-0); color:var(--ink-900); font-family:"Literata",Georgia,serif; font-size:16.5px; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4,.label,.nav a,.eyebrow{ font-family:"IBM Plex Sans Condensed","Arial Narrow",sans-serif; }
+  code,.mono,.schema,table.data,.kpi-num{ font-family:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+  h1,h2,h3,h4{ text-wrap:balance; color:var(--ink-900); font-weight:600; margin:0; }
+  p{ margin:0 0 1em; max-width:64ch; color:var(--ink-700); }
+  a{ color:var(--accent-strong); }
+  ::selection{ background:var(--accent-soft); }
+
+  .shell{ display:grid; grid-template-columns:268px minmax(0,1fr); max-width:1240px; margin:0 auto; }
+  .toc{ position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto; padding:2.2rem 1.4rem 2rem 2rem; border-right:1px solid var(--line); scrollbar-width:thin; }
+  .brand{ display:flex; align-items:center; gap:.55rem; margin-bottom:1.6rem; }
+  .brand-mark{ width:26px; height:26px; flex:none; }
+  .brand-name{ font-weight:700; font-size:.98rem; }
+  .brand-sub{ font-size:.72rem; color:var(--ink-400); letter-spacing:.06em; text-transform:uppercase; margin-top:.1rem; }
+  .toc nav{ display:flex; flex-direction:column; gap:.15rem; margin-top:1.4rem; }
+  .toc a{ text-decoration:none; color:var(--ink-600); font-size:.86rem; padding:.4rem .55rem; border-radius:6px; display:flex; gap:.55rem; align-items:baseline; }
+  .toc a .num{ color:var(--ink-400); font-family:"IBM Plex Mono",monospace; font-size:.72rem; min-width:1.1em; }
+  .toc a:hover{ background:var(--surface-1); color:var(--ink-900); }
+  .toc a.active{ background:var(--accent-soft); color:var(--accent-strong); font-weight:600; }
+  .toc a.active .num{ color:var(--accent-strong); }
+
+  main{ padding:2.4rem 3rem 6rem; min-width:0; }
+  header.doc-head{ border-bottom:1px solid var(--line); padding-bottom:1.6rem; margin-bottom:2.6rem; }
+  .eyebrow{ font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-strong); font-weight:600; margin-bottom:.6rem; }
+  h1.title{ font-size:2.05rem; line-height:1.15; max-width:24ch; }
+  .dek{ margin-top:.7rem; font-size:1.05rem; color:var(--ink-600); max-width:58ch; }
+  .meta-row{ display:flex; gap:1.6rem; flex-wrap:wrap; margin-top:1.3rem; font-size:.82rem; color:var(--ink-400); }
+  .meta-row b{ color:var(--ink-700); font-weight:600; }
+
+  section.doc-section{ margin-bottom:3.4rem; scroll-margin-top:1.5rem; }
+  .sec-head{ display:flex; align-items:baseline; gap:.7rem; margin-bottom:1.1rem; }
+  .sec-num{ font-family:"IBM Plex Mono",monospace; color:var(--accent); font-size:.95rem; font-weight:600; }
+  h2{ font-size:1.42rem; }
+  h3{ font-size:1.07rem; margin:1.6rem 0 .7rem; color:var(--ink-900); }
+  .subhead{ font-size:.95rem; color:var(--ink-600); margin:-.4rem 0 1.2rem; max-width:60ch; }
+
+  .callout{ border-left:3px solid var(--accent); background:var(--accent-soft); padding:.9rem 1.1rem; border-radius:0 8px 8px 0; margin:1.1rem 0; }
+  .callout p{ margin:0; color:var(--ink-900); max-width:none; }
+  .callout .k{ font-weight:600; color:var(--accent-strong); font-family:"IBM Plex Sans Condensed",sans-serif; font-size:.78rem; letter-spacing:.05em; text-transform:uppercase; display:block; margin-bottom:.3rem; }
+
+  table.data{ width:100%; border-collapse:collapse; font-size:.85rem; margin:1.2rem 0; }
+  table.data th{ text-align:left; font-family:"IBM Plex Sans Condensed",sans-serif; text-transform:uppercase; letter-spacing:.04em; font-size:.7rem; color:var(--ink-400); font-weight:600; padding:.5rem .7rem; border-bottom:1px solid var(--line); }
+  table.data td{ padding:.6rem .7rem; border-bottom:1px solid var(--line); color:var(--ink-700); vertical-align:top; }
+  table.data tr:last-child td{ border-bottom:none; }
+  table.data td.n{ color:var(--ink-900); font-weight:600; }
+  .tbl-wrap{ overflow-x:auto; }
+
+  .status-tag{ font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:.15rem .5rem; border-radius:6px; white-space:nowrap; }
+  .st-good{ background:var(--accent-soft); color:var(--accent-strong); }
+  .st-warn{ background:var(--warn-soft); color:var(--warn); }
+  .st-crit{ background:var(--crit-soft); color:var(--crit); }
+
+  /* validation log */
+  .vlog{ display:flex; flex-direction:column; gap:.9rem; margin:1.2rem 0; }
+  .vitem{ border:1px solid var(--line); border-radius:10px; background:var(--surface-1); padding:.9rem 1.1rem; }
+  .vitem .head{ display:flex; align-items:center; gap:.6rem; margin-bottom:.4rem; }
+  .vitem .claim{ font-family:"IBM Plex Sans Condensed",sans-serif; font-weight:600; font-size:.92rem; color:var(--ink-900); }
+  .vitem p{ margin:0; font-size:.88rem; max-width:none; }
+  .vitem .fix{ margin-top:.5rem; padding-top:.5rem; border-top:1px dashed var(--line); font-size:.88rem; }
+  .vitem .fix b{ color:var(--accent-strong); }
+
+  /* decision ledger reuses table.data */
+
+  /* roadmap */
+  .roadmap{ position:relative; margin:1.4rem 0; padding-left:2.2rem; }
+  .roadmap::before{ content:""; position:absolute; left:.62rem; top:.4rem; bottom:.4rem; width:2px; background:var(--line); }
+  .phase{ position:relative; padding-bottom:1.9rem; }
+  .phase:last-child{ padding-bottom:0; }
+  .phase::before{ content:attr(data-n); position:absolute; left:-2.2rem; top:0; width:1.5rem; height:1.5rem; border-radius:50%; background:var(--accent); color:var(--surface-0); font-family:"IBM Plex Mono",monospace; font-size:.68rem; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .phase h4{ font-size:.98rem; margin-bottom:.3rem; }
+  .phase .tag{ font-size:.68rem; color:var(--ink-400); text-transform:uppercase; letter-spacing:.05em; margin-left:.5rem; font-weight:600; }
+  .phase p{ font-size:.88rem; margin:.3rem 0; }
+  .phase .gate{ font-size:.82rem; background:var(--surface-2); border-radius:8px; padding:.5rem .7rem; margin-top:.5rem; }
+  .phase .gate b{ color:var(--accent-strong); font-family:"IBM Plex Sans Condensed",sans-serif; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; }
+
+  .flow{ display:flex; align-items:stretch; gap:0; overflow-x:auto; margin:1.4rem 0; padding-bottom:.6rem; }
+  .flow-step{ flex:1 0 160px; border:1px solid var(--line); background:var(--surface-1); border-radius:10px; padding:.9rem 1rem; }
+  .flow-step .n{ font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--accent-strong); font-weight:600; }
+  .flow-step h4{ font-size:.88rem; margin:.35rem 0 .3rem; }
+  .flow-step p{ font-size:.78rem; margin:0; max-width:none; color:var(--ink-600); }
+  .flow-arrow{ flex:none; width:34px; display:flex; align-items:center; justify-content:center; color:var(--ink-400); }
+
+  figure.diagram{ margin:1.4rem 0; border:1px solid var(--line); border-radius:12px; background:var(--surface-1); padding:1.2rem 1.4rem 1rem; overflow-x:auto; }
+  figure.diagram svg{ display:block; min-width:640px; }
+  figcaption{ font-size:.78rem; color:var(--ink-400); margin-top:.7rem; text-align:center; }
+
+  .math-box{ font-family:"IBM Plex Mono",monospace; font-size:.83rem; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; color:var(--ink-700); line-height:1.9; }
+  .math-box .r{ color:var(--accent-strong); font-weight:600; }
+
+  .check-list{ list-style:none; margin:1rem 0; padding:0; display:flex; flex-direction:column; gap:.6rem; }
+  .check-list li{ display:flex; gap:.7rem; align-items:flex-start; font-size:.9rem; color:var(--ink-700); }
+  .check-list li .mk{ flex:none; width:18px; height:18px; margin-top:.15rem; border-radius:5px; background:var(--accent); color:var(--surface-0); display:flex; align-items:center; justify-content:center; font-size:.65rem; font-weight:700; }
+  .check-list b{ color:var(--ink-900); }
+
+  footer.doc-foot{ border-top:1px solid var(--line); margin-top:3rem; padding-top:1.4rem; font-size:.8rem; color:var(--ink-400); }
+
+  @media (max-width:980px){
+    .shell{ grid-template-columns:1fr; }
+    .toc{ position:relative; height:auto; border-right:none; border-bottom:1px solid var(--line); }
+    main{ padding:2rem 1.2rem 4rem; }
+  }
+</style>
+
+<div class="shell">
+  <aside class="toc">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 26 26" fill="none"><path d="M13 2 L23 6.5 V13.5 C23 19 18.5 22.7 13 24 C7.5 22.7 3 19 3 13.5 V6.5 Z" stroke="var(--accent)" stroke-width="1.6"/><path d="M13 7 v12 M7 13 h12" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <div>
+        <div class="brand-name">GuardianX</div>
+        <div class="brand-sub">Stage 1 Rollout Plan</div>
+      </div>
+    </div>
+    <nav id="tocnav">
+      <a href="#why"><span class="num">00</span>Why This Stage First</a>
+      <a href="#decisions"><span class="num">01</span>Decisions &amp; Reasoning</a>
+      <a href="#validation"><span class="num">02</span>Assumptions Challenged</a>
+      <a href="#flow"><span class="num">03</span>User Flow, In Detail</a>
+      <a href="#arch"><span class="num">04</span>System Architecture</a>
+      <a href="#plan"><span class="num">05</span>Implementation Plan</a>
+      <a href="#risk"><span class="num">06</span>Risk Register</a>
+      <a href="#dod"><span class="num">07</span>Definition of Done</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="doc-head">
+      <div class="eyebrow">Companion to the Telemetry Pipeline spec</div>
+      <h1 class="title">From decision to a working collector — the build plan</h1>
+      <p class="dek">Restates what was decided and why, pressure-tests those decisions against the parts that don't hold up unchallenged, then lays out the architecture and the order to build it in.</p>
+      <div class="meta-row">
+        <span><b>Status</b> Draft for review</span>
+        <span><b>Precondition</b> Frozen NN direction, approved by advisor</span>
+        <span><b>Owner</b> You + collection system team</span>
+      </div>
+    </header>
+
+    <!-- 00 WHY -->
+    <section class="doc-section" id="why">
+      <div class="sec-head"><span class="sec-num">00</span><h2>Why This Stage, First</h2></div>
+      <p>The model you and your doctor agreed on is trained once, offline, then frozen — it never learns from live traffic again, which is exactly what closes the reverse-engineering/poisoning hole. That design only works if the <em>one-time</em> training set is clean. A frozen model trained on noisy, mislabeled, or unrepresentative behavioral data is frozen in a bad state forever — you don't get a second chance to fix it quietly in production. So the entire first stage exists to produce one thing: a labeled dataset you can trust, from real participants, without the collection process itself introducing bias or risk.</p>
+      <p>That framing is what every choice below is judged against — not "does this look like a normal app," but "does this produce data the frozen model can be safely trained on, once."</p>
+    </section>
+
+    <!-- 01 DECISIONS -->
+    <section class="doc-section" id="decisions">
+      <div class="sec-head"><span class="sec-num">01</span><h2>Decisions &amp; Reasoning</h2></div>
+      <p class="subhead">Everything decided in the pipeline spec, restated as a ledger — the choice, and the reason it beat the alternative.</p>
+      <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Decision</th><th>Why it beat the alternative</th></tr></thead>
+        <tbody>
+          <tr><td class="n">Buffered 60s micro-batches, not live or end-of-session</td><td>Live streaming = needless load and the easiest design to overwhelm under concurrency; end-of-session-only = one crash loses the whole session. Batching on a timer, flushed on session-end <i>and</i> reconnect, loses at most one minute of data in the worst case.</td></tr>
+          <tr><td class="n">Only derived metrics leave the laptop, never raw keys or exact coordinates</td><td>Removes an entire category of "what if this leaks" risk and gives you a real answer when your doctor or an ethics reviewer asks what's actually transmitted.</td></tr>
+          <tr><td class="n">Heatmap as a 10×10 relative grid, not raw pixel coordinates</td><td>Two participants rarely share a screen resolution — raw pixels aren't comparable across laptops, relative grid cells are.</td></tr>
+          <tr><td class="n">RAM as % of system, not raw MB</td><td>Same cross-hardware problem — a gaming laptop with 32GB and a budget laptop with 8GB shouldn't look "different" for using the same app.</td></tr>
+          <tr><td class="n">Two admin roles (Super Admin, Analyst), not more</td><td>A third or fourth role would be solving a permissions problem you don't have yet at this team size — add one only when a real person needs access the other two don't cover.</td></tr>
+          <tr><td class="n">No message queue / broker in the backend</td><td>At ~1 request/sec sustained (§07 of the pipeline spec), a queue is solving a throughput problem that doesn't exist yet — it would add operational surface area for no benefit at this scale.</td></tr>
+          <tr><td class="n">Small-multiple sparklines for feature averages, not one shared-axis chart</td><td>WPM, milliseconds, and percent don't share a meaningful scale — forcing them onto one axis would make the chart lie about relative magnitude.</td></tr>
+          <tr><td class="n">Contextual verification as a rule-based baseline check, not an ML/adaptive detector</td><td>Its job is protecting data provenance for Stage 2 — making sure a session's data really came from who it's labeled as. Anything adaptive here would blur into the frozen model's job and reopen the exact reverse-engineering hole Stage 2 is designed to close (§00). A deterministic comparison against one participant's own history is enough, and stays cleanly out of the model's territory.</td></tr>
+          <tr><td class="n">Network identity via hashed default-gateway MAC, not raw SSID</td><td>A gateway MAC exists for both WiFi and wired/Ethernet connections — a WiFi-only BSSID would leave every wired or docked participant with no signal at all. Hashing it means the server can tell "same network" from "different network" without ever holding a human-readable network name.</td></tr>
+          <tr><td class="n">Location dropped entirely, not just de-prioritized</td><td>Originally derived server-side via GeoIP as a coarse 5th signal. Removed on 2026-08-28 in favor of participant-authored security questions as the challenge mechanism — location added a third-party-adjacent data path (an IP-derived lookup) for a signal that network fingerprint and time-of-day already cover well enough to trigger the same challenge.</td></tr>
+          <tr><td class="n">Security questions, self-authored by the participant, not an emailed OTP</td><td>An OTP only proves control of an inbox, which can be phished or left open on an unlocked phone. A question only the participant wrote the answer to has no second channel to intercept — the trade-off is that there's no automatic "resend," so a forgotten answer needs a Super Admin, not a fixed cost worth avoiding for a ~100-person pilot.</td></tr>
+          <tr><td class="n">Account password's job is device re-link/recovery, not routine auth</td><td>The bearer token (§03 of the Build Spec) already covers every automated request. The password exists for the one human-driven moment a participant reinstalls or loses their local credential — without it, a reinstall would silently mint a brand-new <code>participant_id</code>, fragmenting one person's data across two records. <b>Flagged as a judgment call:</b> the user's request didn't state this purpose explicitly; if the actual intent was different, this needs revisiting before Phase 3.</td></tr>
+          <tr><td class="n">"Launch at startup" implemented as an <code>HKCU</code> Run-key entry, not Start-menu pinning</td><td>These are unrelated Windows features that get conflated in everyday speech. Pinning to Start only adds a tile — it doesn't launch anything. A per-user Run-key entry is the standard, no-elevation-needed way to auto-launch on login, and it's what actually delivers "the participant never forgets to start a session."</td></tr>
+          <tr><td class="n">Taskbar pin is a one-click in-app prompt, not a silent install-time action</td><td>Windows has blocked installers from programmatically pinning to the taskbar since version 1607 specifically to stop this kind of spam. There is no supported workaround — the installer creates a Start Menu shortcut (that part is scriptable) and the app asks the participant to pin it themselves, once.</td></tr>
+          <tr><td class="n">Live admin dashboard polls every 60s, not every 5s</td><td>2026-08-28, revised down from an initial 5-second poll. Nothing about "how many people are on the system right now" needs sub-minute freshness, and polling that often on every open admin dashboard tab adds avoidable load for no real benefit — a once-a-minute refresh is still far faster than the old historical-only dashboard and doesn't risk the admin portal itself feeling laggy.</td></tr>
+          <tr><td class="n">Live admin dashboard via HTMX polling, not WebSockets or a broker</td><td>Same reasoning as "no message queue in the backend" above, applied to the admin side: a plain interval poll on two cheap, indexed queries is enough for a handful of internal admins, and it doesn't add a persistent-connection layer or a new dependency to get there.</td></tr>
+          <tr><td class="n">"Active" on the live dashboard requires a recent heartbeat, not just an unended session</td><td>A crashed agent that never called <code>/v1/sessions/{id}/end</code> would otherwise sit in the live count forever. Requiring the most recent epoch within <code>LIVE_HEARTBEAT_WINDOW_S</code> makes "how many people are using it right now" answer the question actually being asked.</td></tr>
+          <tr><td class="n">Every feature gets a raw-vs-classified reconciliation check, not just a formula</td><td>2026-08-28. The measurement methodology itself (timing-based click classification, dwell-time keyboard latency, WPM from character count, idle-gap detection) already matches how keystroke/mouse-dynamics research normally does this — that part checked out. What didn't exist was any way to notice a hook silently dropping events under real load. A formula can be correct and still produce a quietly wrong number if what fed it was incomplete; see Build Spec §07.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- 02 VALIDATION -->
+    <section class="doc-section" id="validation">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Assumptions Challenged</h2></div>
+      <p class="subhead">Re-reading the spec looking for what breaks. Two decisions hold as-is; five needed a correction before you build against them.</p>
+
+      <div class="vlog">
+        <div class="vitem">
+          <div class="head"><span class="claim">60-second epoch length</span><span class="status-tag st-warn">Revised</span></div>
+          <p>60s was asserted as the batching window without justifying the number itself. It's a reasonable starting point — enough keystrokes for a stable WPM estimate, not so long that a short pause skews the whole window — but it's a guess, not a validated one.</p>
+          <div class="fix"><b>Fix —</b> make epoch length a config value, not a hardcoded constant. During the pilot (Phase 6), log at 30s, 60s, and 120s in parallel for the first ~10 participants and pick whichever window gives the most stable per-user feature distributions before locking it for the full rollout.</div>
+        </div>
+
+        <div class="vitem">
+          <div class="head"><span class="claim">Auth: "JWT or session cookie"</span><span class="status-tag st-warn">Revised</span></div>
+          <p>The pipeline spec left this as an either/or, which isn't a decision. JWTs solve statelessness across many servers — a problem a two-role admin panel on one box doesn't have — and they trade that for a real weakness: a leaked or stolen JWT can't be revoked until it expires.</p>
+          <div class="fix"><b>Fix —</b> server-side session, signed httpOnly cookie, stored in Postgres or Redis. Trivially revocable (delete the session row), simpler to reason about, and correctly sized for one backend serving a handful of admins.</div>
+        </div>
+
+        <div class="vitem">
+          <div class="head"><span class="claim">RAM usage feature</span><span class="status-tag st-warn">Revised</span></div>
+          <p>Two problems hid in "process working-set at sample time": it never said <i>whose</i> process, and it never excluded the collector's own footprint. If "process" meant total system RAM, that mostly reflects fixed hardware and OS baseline, not behavior. If the collector's own memory use leaks into the sample, you're partly measuring whether the collector is installed, not the participant.</p>
+          <div class="fix"><b>Fix —</b> define it precisely as the <b>foreground application's</b> working set (a proxy for "how heavy is what this person chose to run" — genuinely behavioral), always excluding the collector's own process by name. Keep the "tentative" flag in the feature table (§03 of the spec) — it's real signal but noisier than the other eight, so run a feature-importance pass in Stage 2 before assuming it earns its place in the model.</div>
+        </div>
+
+        <div class="vitem">
+          <div class="head"><span class="claim">First name/age/work-field collection</span><span class="status-tag st-warn">Revised</span></div>
+          <p>The spec correctly kept demographics out of the feature vectors, but didn't question whether a real name needs to sit in the database at all for a behavioral-biometrics dataset — that's a heavier privacy liability than most of what's actually collected. 2026-08-28: narrowed further from full legal name to first name only.</p>
+          <div class="fix"><b>Fix —</b> generate the pseudonymous <code>participant_id</code> at consent time and use it everywhere operationally — dashboards, exports, model training. Keep first name tied only to the signed consent record, in a separate table only Super Admin can query, encrypted at rest. You still have who-agreed-to-what for accountability, without a name sitting next to someone's typing rhythm in every export. One narrow, logged Super-Admin lookup route exists for the case where the project genuinely needs to identify one participant (Build Spec §05) — everything else stays exactly as pseudonymous as before.</div>
+        </div>
+
+        <div class="vitem">
+          <div class="head"><span class="claim">Global keyboard/mouse hooks look identical to a keylogger</span><span class="status-tag st-crit">Missed entirely</span></div>
+          <p>Nothing in the original spec addressed this, and it's the single biggest practical risk to the whole pilot: the technique that makes this collector work (system-wide input hooks) is behaviorally indistinguishable from what antivirus/EDR software is specifically built to flag. If Windows Defender quarantines the agent on install day, you don't have a data collection problem, you have a zero-participants problem.</p>
+          <div class="fix"><b>Fix —</b> disclose the hook explicitly in the instructions screen ("this measures typing rhythm and click timing — it does not log what you type"), test the exact installer against default Windows Defender on a clean VM before the pilot, and budget for a cheap code-signing certificate if one's reachable (student developer programs sometimes discount this). If unsigned, prepare a one-paragraph "Windows will warn you — click More info → Run anyway" note, and test that <i>this</i> doesn't scare pilot participants off either.</div>
+        </div>
+
+        <div class="vitem">
+          <div class="head"><span class="claim">Buffered micro-batches don't lose data across a full crash</span><span class="status-tag st-good">Confirmed</span></div>
+          <p>Held up: SQLite writes are durable per-epoch, and the timer/session-end/reconnect triple-flush means the only at-risk window is the current, not-yet-flushed epoch — worst case, under a minute of data.</p>
+        </div>
+
+        <div class="vitem">
+          <div class="head"><span class="claim">50 concurrent users won't overload the backend</span><span class="status-tag st-good">Confirmed, with a second number checked</span></div>
+          <p>The request-rate math in the pipeline spec (~0.83 req/sec) holds. Worth also checking storage growth, since that wasn't in the original math: 100 participants × ~480 epoch-rows/day each (8 active hours × 60 rows/hour) is <b>~48,000 rows/day</b>, roughly <b>1.4M rows/month</b> — trivial for an indexed Postgres table, no partitioning or sharding needed at this scale.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 USER FLOW -->
+    <section class="doc-section" id="flow">
+      <div class="sec-head"><span class="sec-num">03</span><h2>User Flow, In Detail</h2></div>
+      <p class="subhead">Revised 2026-08-28 from 5 screens to 10, to fit an actual branded installer, an account with password recovery, and explicit per-session Start/End controls instead of one continuous post-consent collection state. What each screen must actually enforce — not just what it shows.</p>
+      <div class="flow">
+        <div class="flow-step"><span class="n">01 Splash</span><h4>Branded first-open screen</h4><p>GuardianX name and mark, shown the moment the installed exe opens. No data path opens here.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">02 Startup Pref</span><h4>Launch-at-boot checkbox</h4><p>Checked by default. Writes a per-user <code>HKCU</code> Run-key entry, not an <code>HKLM</code> one — no elevation prompt. Unrelated to Start-menu pinning; see §04.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">03 Welcome</span><h4>Plain welcome</h4><p>One screen, no decisions to make.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">04 Instructions</span><h4>Must-read disclosure</h4><p>States the hook mechanism and that content is never captured — this is also your AV-flag mitigation, said out loud before install anxiety sets in. Previews the account + security-question steps ahead.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">05 Consent</span><h4>Versioned T&amp;C</h4><p>Names the Egyptian Chinese University as the study's institution. Checkbox required to proceed — nothing past here is reachable unchecked.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">06 Account</span><h4>First name, age, field, email, password</h4><p>First name only, not full legal name. Password + confirm-password, must match client-side before Next enables. Generates <code>participant_id</code> here, held in memory until Review.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">07 Security Q's</span><h4>3 self-authored Q&amp;A pairs</h4><p>Copy explicitly says why: only re-asked if the network or time of day looks unfamiliar, so write something memorable months from now.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">08 Review</span><h4>Verify before submit</h4><p>Shows first name/age/field/email/consent version and the 3 question texts back — never the answers, never the password. Last chance to fix a typo before the one <code>/v1/enroll</code> call fires.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">09 Session Instr.</span><h4>What Start/End actually do</h4><p>One-time explanation shown right after enrollment succeeds — not repeated on every future launch.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">10 Ready</span><h4>Tray live, not collecting</h4><p>Enrolled and idle. A "Start Session" control is the only way measurement actually begins; Pause and End Session are always reachable once it has.</p></div>
+      </div>
+      <div class="callout">
+        <span class="k">The hard rule underneath all ten screens</span>
+        <p>No row is ever written to <code>consent_records</code> or <code>participants</code> before Consent is checked <i>and</i> Review is confirmed — Review's "Continue" is the one moment <code>/v1/enroll</code> actually fires. No row is ever written to <code>sessions</code> or <code>raw_epochs</code> before Start Session is explicitly pressed, separately, later. If either of those isn't true, nothing else in this document matters — these are the invariants worth an actual automated test each.</p>
+      </div>
+    </section>
+
+    <!-- 04 ARCHITECTURE -->
+    <section class="doc-section" id="arch">
+      <div class="sec-head"><span class="sec-num">04</span><h2>System Architecture</h2></div>
+      <p class="subhead">Stack choices, with the reasoning — including where a faster, less "correct" option was picked on purpose.</p>
+      <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Layer</th><th>Choice</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td class="n">Collector agent</td><td>Python (pynput + psutil), packaged with PyInstaller</td><td>Fastest path to a working prototype for a two-person team already writing Python for the model work. <span class="status-tag st-warn">Risk flag</span> — Python global hooks can add latency under heavy typing; profile this in Phase 1 (§05) and fall back to a native C#/.NET hook service if latency shows up under load.</td></tr>
+          <tr><td class="n">Local buffer</td><td>SQLite, one file per install</td><td>Zero-setup embedded storage, durable across crashes, no server dependency needed on the client.</td></tr>
+          <tr><td class="n">Ingestion API</td><td>FastAPI (async), Python</td><td>Same language as the agent and the future model code — one stack, not three. Async by default, which is what the concurrency math in §02 actually requires.</td></tr>
+          <tr><td class="n">Database</td><td>PostgreSQL + SQLAlchemy</td><td>Durable, indexable, handles the projected ~1.4M rows/month without any special-casing. SQLite stays a client-only choice — never the server's source of truth.</td></tr>
+          <tr><td class="n">Admin auth</td><td>Server-side session, httpOnly signed cookie</td><td>Revocable, simple, correctly sized — see §02.</td></tr>
+          <tr><td class="n">Admin dashboard</td><td>Server-rendered (Jinja2 + HTMX) + Chart.js for the analytics charts</td><td>A full SPA is scope this tool doesn't need — a handful of internal admins, not a public product. Cuts a whole build/deploy pipeline out of the project.</td></tr>
+          <tr><td class="n">Hosting</td><td>One small VM (2 vCPU class)</td><td>The math in §02 puts this workload at a fraction of a percent of that machine's capacity — anything bigger is solving a problem you don't have.</td></tr>
+          <tr><td class="n">Security-answer & account-password hashing</td><td>Argon2id (same library as admin password hashing, Build Spec §02)</td><td>Both are low-entropy, human-chosen secrets — exactly the case Argon2id (memory-hard, tunable) is for, unlike the ingest token's SHA-256 which is fine because that value is already high-entropy. No external service, no new dependency — this reuses the hashing library Phase 6 already needs.</td></tr>
+          <tr><td class="n">Auto-launch at startup</td><td>Per-user <code>HKCU</code> registry Run-key entry</td><td>No elevation prompt (unlike an <code>HKLM</code> key or a scheduled task run as SYSTEM), trivially removable on uninstall or if the participant unchecks it later, and it's the standard mechanism for "launch this on login" — distinct from, and not to be confused with, Start-menu pinning.</td></tr>
+          <tr><td class="n">Installer packaging</td><td>PyInstaller-built <code>.exe</code>, multi-res <code>.ico</code>, Start Menu shortcut</td><td>Same toolchain the agent already uses (§04 of the pipeline spec). The installer does not attempt to pin the app to the taskbar — Windows has blocked that programmatically since version 1607, so a one-click in-app prompt asking the participant to pin it themselves is the only supported path.</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 1000 300" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Condensed, sans-serif">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-400)"/>
+            </marker>
+          </defs>
+          <g stroke="var(--line)" fill="var(--surface-2)">
+            <rect x="10" y="20" width="150" height="60" rx="8"/>
+            <rect x="10" y="100" width="150" height="60" rx="8"/>
+            <rect x="10" y="180" width="150" height="60" rx="8"/>
+            <rect x="230" y="100" width="150" height="60" rx="8"/>
+            <rect x="450" y="100" width="160" height="60" rx="8"/>
+            <rect x="680" y="60" width="150" height="60" rx="8"/>
+            <rect x="680" y="150" width="150" height="60" rx="8"/>
+            <rect x="900" y="105" width="90" height="60" rx="8"/>
+          </g>
+          <g fill="var(--ink-900)" font-size="12.5" font-weight="600">
+            <text x="85" y="45" text-anchor="middle">Input hooks</text>
+            <text x="85" y="63" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--ink-600)">keyboard / mouse / app focus</text>
+            <text x="85" y="125" text-anchor="middle">Tray UI</text>
+            <text x="85" y="143" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--ink-600)">onboarding + pause</text>
+            <text x="85" y="205" text-anchor="middle">Feature epoch calc</text>
+            <text x="85" y="223" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--ink-600)">60s window (tunable)</text>
+            <text x="305" y="125" text-anchor="middle">SQLite buffer</text>
+            <text x="305" y="143" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--ink-600)">local, durable</text>
+            <text x="530" y="125" text-anchor="middle">Sync worker</text>
+            <text x="530" y="143" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--ink-600)">timer + end + reconnect</text>
+            <text x="755" y="85" text-anchor="middle">FastAPI ingestion</text>
+            <text x="755" y="103" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--ink-600)">bounds check, dedup</text>
+            <text x="755" y="175" text-anchor="middle">Admin API + UI</text>
+            <text x="755" y="193" text-anchor="middle" font-size="10.5" font-weight="400" fill="var(--ink-600)">session cookie auth</text>
+            <text x="945" y="140" text-anchor="middle">Postgres</text>
+          </g>
+          <g stroke="var(--ink-400)" stroke-width="1.6" fill="none" marker-end="url(#arrow2)">
+            <path d="M85 80 V98"/>
+            <path d="M85 160 V178"/>
+            <path d="M160 130 H228"/>
+            <path d="M380 130 H448"/>
+            <path d="M610 120 C635 105, 655 95, 678 90"/>
+            <path d="M830 90 H898 M898 90 V130"/>
+            <path d="M830 180 H898 M898 180 V150"/>
+          </g>
+        </svg>
+        <figcaption>Fig. 1 — Client agent (left) is entirely local until the sync worker; server side is two stateless services sharing one Postgres instance.</figcaption>
+      </figure>
+    </section>
+
+    <!-- 05 IMPLEMENTATION PLAN -->
+    <section class="doc-section" id="plan">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Implementation Plan</h2></div>
+      <p class="subhead">Ten phases, each with a gate — you don't move to the next until the gate passes. Sensor accuracy is validated before any UI exists, on purpose.</p>
+      <div class="roadmap">
+        <div class="phase" data-n="0"><h4>Sensor validation<span class="tag">no UI, no server</span></h4><p>Build raw hook capture + feature math (WPM, click rate, latency…) as a standalone script. Type a fixed paragraph, click a fixed sequence, compare the script's numbers against a stopwatch/manual count.</p><div class="gate"><b>Gate —</b> computed features match manual measurement within an agreed tolerance (e.g. ±5% on WPM). If this fails, nothing built afterward is trustworthy.</div></div>
+        <div class="phase" data-n="1"><h4>Local agent MVP<span class="tag">offline</span></h4><p>Hooks + epoch aggregation + SQLite buffer + tray icon. Runs entirely on one dev laptop, no network yet. Profile CPU/RAM overhead here — this is where the Python-vs-.NET call in §04 gets decided with real numbers.</p><div class="gate"><b>Gate —</b> agent overhead stays under ~2% CPU / 50MB RAM sustained; the RAM feature correctly excludes the agent's own process.</div></div>
+        <div class="phase" data-n="2"><h4>Installer + onboarding UI<span class="tag">client-only</span></h4><p>Branded, iconed <code>.exe</code> installer; the 10 screens from §03 (splash through Ready), including the account/password fields and the 3 security questions; wired to actually start/stop the Phase 1 agent.</p><div class="gate"><b>Gate —</b> closing the window at any point before Review writes zero data rows and sends no <code>/v1/enroll</code> request (§03's hard rule, tested directly); installed app shows the correct icon in the exe, Start Menu shortcut, and tray.</div></div>
+        <div class="phase" data-n="3"><h4>Ingestion API<span class="tag">server</span></h4><p>FastAPI endpoint + Postgres schema (<code>raw_epochs</code>, <code>session_summary</code>, <code>participants</code>) + bounds-checking + idempotency key. <code>/v1/enroll</code> also accepts and Argon2id-hashes the account password and the 3 security-question answers; <code>/v1/login</code> mints a fresh token by password; <code>/v1/sessions/start</code> accepts and stores the 4 contextual fields, no verification logic yet.</p><div class="gate"><b>Gate —</b> one test participant's full session round-trips end to end and lands correctly in both tables; <code>/v1/login</code> token rotation is confirmed by test.</div></div>
+        <div class="phase" data-n="4"><h4>Contextual verification &amp; security-question gate<span class="tag">server, extends Phase 3</span></h4><p>Rule-based baseline comparison across the 4 contextual fields (input device, time of day, day of week, network); a network or time-of-day mismatch against a participant's own history triggers their 3 self-authored security questions before the session is allowed to start.</p><div class="gate"><b>Gate —</b> a forced mismatch blocks the session until all 3 answers verify; a wrong answer is rejected and counted with one generic message, repeated wrong rounds trigger a cooldown then a hard lock, and only a Super-Admin reset clears it — all five checked, not just the happy path.</div></div>
+        <div class="phase" data-n="5"><h4>Sync worker<span class="tag">connects 1 → 3</span></h4><p>Timer flush, session-end flush, offline retry queue in the agent, hitting the real API.</p><div class="gate"><b>Gate —</b> kill the network mid-session; confirm the queue survives and flushes on reconnect with no duplicate rows.</div></div>
+        <div class="phase" data-n="6"><h4>Admin auth + session browser<span class="tag">server</span></h4><p>Login, two roles, per-participant session list and drill-in — no charts yet.</p><div class="gate"><b>Gate —</b> an Analyst-role login cannot reach a Super-Admin-only route, verified by an actual test hitting the route directly, not just a hidden button.</div></div>
+        <div class="phase" data-n="7"><h4>Pilot, ~10 participants<span class="tag">real data</span></h4><p>Run the code-signing/AV check from §02 first. Run the epoch-length comparison (30/60/120s) from §02. Run the manual accuracy audit from Phase 0 again, now on real hardware diversity.</p><div class="gate"><b>Gate —</b> installer runs clean on at least 3 different laptops without AV blocking it; epoch length locked based on the comparison.</div></div>
+        <div class="phase" data-n="8"><h4>Analytics dashboard<span class="tag">lowest risk, built last</span></h4><p>KPI row, sessions/day chart, per-feature sparklines, on top of <code>session_summary</code>.</p><div class="gate"><b>Gate —</b> dashboard queries stay fast against real pilot data volume (no full-table scans on <code>raw_epochs</code>).</div></div>
+        <div class="phase" data-n="9"><h4>Load test + full rollout<span class="tag">scale check</span></h4><p>Simulate 50 concurrent virtual clients (locust/k6) against the actual demo machine, confirming the §02 math empirically before opening to the full 100-participant pool.</p><div class="gate"><b>Gate —</b> p95 request latency stays low and no dropped batches under simulated 50-concurrent load.</div></div>
+      </div>
+    </section>
+
+    <!-- 06 RISK -->
+    <section class="doc-section" id="risk">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Risk Register</h2></div>
+      <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Risk</th><th>Impact</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td class="n">Antivirus quarantines the installer (keylogger-shaped hooks)</td><td><span class="status-tag st-crit">Critical</span></td><td>Disclose the hook mechanism up front, test against default Defender pre-pilot, budget for a code-signing cert or prepare clear unsigned-install instructions.</td></tr>
+          <tr><td class="n">Epoch length turns out wrong for the model's needs</td><td><span class="status-tag st-warn">Medium</span></td><td>Config value, not constant; A/B the window sizes in the pilot (§05 Phase 7) before locking it.</td></tr>
+          <tr><td class="n">Agent's own footprint contaminates RAM/active-time features</td><td><span class="status-tag st-warn">Medium</span></td><td>Explicitly exclude the collector's own process from every system-level sample; verify in Phase 1's gate.</td></tr>
+          <tr><td class="n">Name/PII exposure from the consent table</td><td><span class="status-tag st-warn">Medium</span></td><td>Isolated table, Super-Admin-only, encrypted at rest, never joined into training exports.</td></tr>
+          <tr><td class="n">The Super-Admin identity-lookup route becomes a habit and quietly widens into a name column somewhere convenient (the participant list, an export, the Analyst view)</td><td><span class="status-tag st-warn">Medium, open</span></td><td>2026-08-28. The route itself (Build Spec §05) is deliberately narrow — one participant, on demand, audit-logged, Super-Admin-only. The risk isn't the route, it's scope creep around it; the Agent Briefing §4 non-negotiable and Implementation Directive Phase 6 both call this out explicitly so a later session doesn't "helpfully" surface it more broadly.</td></tr>
+          <tr><td class="n">Python hook latency under heavy typing</td><td><span class="status-tag st-good">Low, but check</span></td><td>Profiled explicitly in Phase 1; C#/.NET native hook service is the fallback if numbers are bad.</td></tr>
+          <tr><td class="n">RAM feature turns out to be mostly noise</td><td><span class="status-tag st-good">Low</span></td><td>Kept "tentative" through Stage 2's feature-importance pass; dropping one feature costs nothing structurally.</td></tr>
+          <tr><td class="n">A challenge-verified session updates the contextual baseline, so an attacker who clears the gate once starts dragging the baseline toward their own context</td><td><span class="status-tag st-warn">Medium, open</span></td><td>Not solved in Stage 1 — accepted as a known limit of a rule-based gate. Worth revisiting if the pilot shows repeat mismatches from the same participant; not worth adding complexity for before there's real evidence it happens.</td></tr>
+          <tr><td class="n">Contextual gate is wrong in either direction — false-triggers on an innocent context change, or misses a real one</td><td><span class="status-tag st-warn">Medium</span></td><td>Network and time-of-day are the two most-likely-to-be-innocent signals (new coffee shop, late night), so triggering on either one alone is already the more trigger-happy choice, made deliberately — the cost of a false trigger is now "answer 3 questions you wrote yourself," not "wait on an email," so leniency matters less than it did with OTP.</td></tr>
+          <tr><td class="n">A participant forgets their own security-question answers</td><td><span class="status-tag st-warn">Medium, open</span></td><td>Unlike the old OTP flow, there's no automatic recovery by design — a forgotten answer is a hard lock requiring a Super Admin reset. Mitigate by nudging participants toward memorable, simple answers at setup, not clever ones; the onboarding Instructions screen (Phase 2) should say this explicitly.</td></tr>
+          <tr><td class="n">A security-question answer leaks via an application log, error trace, or debug output</td><td><span class="status-tag st-crit">Critical</span></td><td>Treat like a password end to end: hash immediately server-side with Argon2id, never log the raw request body on the enroll or verify routes, and grep every log file the Phase 4 gate test produces for the literal answer strings used before reporting the gate passed (Implementation Directive Phase 4).</td></tr>
+          <tr><td class="n">Security-answer verification and password-reset get separate attempt counters, doubling an attacker's effective guessing budget</td><td><span class="status-tag st-warn">Medium — caught in design, worth re-checking in code review</span></td><td><code>security_answer_lockouts</code> is one shared row per participant, read by both <code>/v1/security-questions/verify</code> and <code>/v1/password-reset</code> (Build Spec §02/§03). If a future change adds a third place that checks these answers, it must read the same table — don't let a new endpoint quietly get its own counter.</td></tr>
+          <tr><td class="n">The account password is forgotten along with the security answers, or the two get confused with each other in the UI copy</td><td><span class="status-tag st-warn">Medium</span></td><td>Distinct purposes, kept distinct in the flow (§03): the password only matters for a reinstall; the questions only matter for an unrecognized network/time. The Instructions and Account screens should say this plainly rather than letting participants treat them as one blob of "security stuff."</td></tr>
+          <tr><td class="n">A slow OS hook callback causes Windows to silently drop or unhook keyboard/mouse events under rapid input, undercounting a feature with no visible error</td><td><span class="status-tag st-crit">Critical</span></td><td>The hook callback does timestamp-and-enqueue only, nothing else (Build Spec §07); every counted feature gets a raw-vs-classified reconciliation before its epoch is written, and a mismatch or sequence gap sets <code>raw_epochs.sensor_integrity_flag</code> instead of shipping a silently-wrong number. Phase 0's gate now includes rapid-fire stress fixtures specifically to surface this before the pilot, not during it.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- 07 DOD -->
+    <section class="doc-section" id="dod">
+      <div class="sec-head"><span class="sec-num">07</span><h2>Definition of Done</h2></div>
+      <ul class="check-list">
+        <li><span class="mk">✓</span><span><b>A participant can install, consent, and generate a labeled session</b> without any data being written before Start Session is pressed — and no <code>/v1/enroll</code> call before Review is confirmed.</span></li>
+        <li><span class="mk">✓</span><span><b>The installer produces a properly branded, correctly iconed app</b> that can auto-launch at Windows startup (real reboot, not just a registry-key assertion) and be pinned to the taskbar via the one-click prompt.</span></li>
+        <li><span class="mk">✓</span><span><b>A reinstalled agent resumes as the same participant</b> via <code>/v1/login</code>, not as a silently duplicated one.</span></li>
+        <li><span class="mk">✓</span><span><b>An admin can see how many participants are actively collecting right now, and watch epoch data arrive</b> without refreshing a stale historical chart — and a crashed agent stops counting as "active" once its heartbeat goes stale, not never.</span></li>
+        <li><span class="mk">✓</span><span><b>All twelve features round-trip correctly</b> from hook → epoch calc → buffer → API → Postgres, validated against the Phase 0 manual measurements.</span></li>
+        <li><span class="mk">✓</span><span><b>No data is lost across a crash, sleep, or network drop</b> beyond the current unflushed epoch.</span></li>
+        <li><span class="mk">✓</span><span><b>Role separation is enforced server-side</b>, not just hidden in the admin UI.</span></li>
+        <li><span class="mk">✓</span><span><b>A forced contextual mismatch is actually blocked</b> until all 3 security-question answers verify — wrong-answer, cooldown, and hard-lock-then-Super-Admin-reset all checked, not just the happy path.</span></li>
+        <li><span class="mk">✓</span><span><b>The dashboard's aggregate charts and the per-user session view agree</b> — same numbers, two views.</span></li>
+        <li><span class="mk">✓</span><span><b>50 simulated concurrent clients run clean</b> against the actual deployment target, not just the napkin math.</span></li>
+      </ul>
+      <p style="margin-top:1.3rem">At that point Stage 1 is done, and the dataset it produced is what Stage 2 — training and freezing the anomaly-detection model — builds on.</p>
+    </section>
+
+    <footer class="doc-foot">GuardianX — Stage 1 rollout plan · companion to the Telemetry Pipeline spec · prepared for advisor review</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tocnav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var pos = window.scrollY + 140;
+    var current = sections[0];
+    for (var i=0;i<sections.length;i++){ if (sections[i] && sections[i].offsetTop <= pos) current = sections[i]; }
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+current.id); });
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>

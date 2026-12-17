@@ -1,0 +1,20 @@
+Per-finding automated test sets, re-run on the final source of 0.3.0-rc.5 build 1 (2026-10-23). Each set = the listed test modules.
+
+N1 (withdrawal, uninstall offer, installer script, sealed store, failure paths): 63 passed in 6.60s
+N2 (configuration, pre-commit guard, build hygiene, secret-leak scans): 74 passed in 3.14s
+N3 (contact details): 37 passed in 19.66s
+N4 (primitives, sealed store, failure paths): 55 passed in 3.39s
+N5 (integrity, signing, package check): 54 passed in 2.08s
+N6 (keyboard privacy, protected context, final checks): 57 passed, 4 skipped in 23.30s
+N7 (consent before access, consent gate, agreement): 112 passed in 7.51s
+N8 (credential rules, setup flow, enrollment foundations, development-stub copy, server recovery core): 625 passed in 100.27s (0:01:40)
+N9 (integrity facts, configuration, buffer migration): 69 passed in 3.87s
+N10 (log sanitising, lifecycle diagnostics, console output): 24 passed in 6.80s
+N11 (server recovery core (throttling, no permanent lock)): 67 passed in 0.38s
+N12 (device identifier): 334 passed in 14.84s
+N14 (build hygiene, package check): 26 passed in 1.07s
+N16 (shared-account notice, agreement): 53 passed in 2.30s
+
+FILE test_credential_rules: 62 passed in 1.49s
+FILE test_recovery_core: 67 passed in 0.36s
+FILE test_stage42_setup: 153 passed in 83.19s (0:01:23)

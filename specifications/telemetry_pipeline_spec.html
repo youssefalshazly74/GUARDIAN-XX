@@ -1,0 +1,611 @@
+<title>GuardianX Telemetry Pipeline</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@18..144,400;18..144,500;18..144,600&display=swap">
+<style>
+  :root{
+    --ink-900:#14212b;
+    --ink-700:#2c3e4c;
+    --ink-600:#46586b;
+    --ink-400:#7c8fa0;
+    --surface-0:#f2f4f3;
+    --surface-1:#e3e8e6;
+    --surface-2:#d3dbd8;
+    --line:#c3cdc9;
+    --accent:#2f7d6b;
+    --accent-strong:#1b5648;
+    --accent-soft:#dbe8e4;
+    --warn:#a3711f;
+    --warn-soft:#f2e6d3;
+    --crit:#a3402f;
+    --crit-soft:#f3ded9;
+    --shadow: 0 1px 2px rgba(20,33,43,.06), 0 8px 24px -12px rgba(20,33,43,.18);
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink-900:#e6ede9;
+      --ink-700:#c7d3cd;
+      --ink-600:#9fb0a8;
+      --ink-400:#6d8079;
+      --surface-0:#101a17;
+      --surface-1:#182422;
+      --surface-2:#20302c;
+      --line:#2b3a35;
+      --accent:#57c2a6;
+      --accent-strong:#8ddcc6;
+      --accent-soft:#1c3a32;
+      --warn:#d9a24e;
+      --warn-soft:#332a17;
+      --crit:#e08370;
+      --crit-soft:#3a2320;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px -12px rgba(0,0,0,.5);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink-900:#e6ede9;
+    --ink-700:#c7d3cd;
+    --ink-600:#9fb0a8;
+    --ink-400:#6d8079;
+    --surface-0:#101a17;
+    --surface-1:#182422;
+    --surface-2:#20302c;
+    --line:#2b3a35;
+    --accent:#57c2a6;
+    --accent-strong:#8ddcc6;
+    --accent-soft:#1c3a32;
+    --warn:#d9a24e;
+    --warn-soft:#332a17;
+    --crit:#e08370;
+    --crit-soft:#3a2320;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 8px 28px -12px rgba(0,0,0,.5);
+    color-scheme: dark;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } *{ animation-duration:.001ms !important; transition-duration:.001ms !important; } }
+
+  body{
+    margin:0;
+    background:var(--surface-0);
+    color:var(--ink-900);
+    font-family:"Literata", Georgia, "Times New Roman", serif;
+    font-size:16.5px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4,.label,.nav a,.eyebrow,button, .btn{
+    font-family:"IBM Plex Sans Condensed", "Arial Narrow", sans-serif;
+  }
+  code, .mono, .schema, table.data, .kpi-num, .tag-id{
+    font-family:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  h1,h2,h3,h4{ text-wrap:balance; color:var(--ink-900); font-weight:600; margin:0; }
+  p{ margin:0 0 1em; max-width:64ch; color:var(--ink-700); }
+  a{ color:var(--accent-strong); }
+  ::selection{ background:var(--accent-soft); }
+
+  .shell{ display:grid; grid-template-columns: 268px minmax(0,1fr); gap:0; max-width:1240px; margin:0 auto; }
+  .toc{
+    position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto;
+    padding:2.2rem 1.4rem 2rem 2rem; border-right:1px solid var(--line);
+    scrollbar-width:thin;
+  }
+  .brand{ display:flex; align-items:center; gap:.55rem; margin-bottom:1.6rem; }
+  .brand-mark{ width:26px; height:26px; flex:none; }
+  .brand-name{ font-weight:700; font-size:.98rem; letter-spacing:.01em; }
+  .brand-sub{ font-size:.72rem; color:var(--ink-400); letter-spacing:.06em; text-transform:uppercase; margin-top:.1rem; }
+
+  .toc nav{ display:flex; flex-direction:column; gap:.15rem; margin-top:1.4rem; }
+  .toc a{
+    text-decoration:none; color:var(--ink-600); font-size:.86rem; padding:.4rem .55rem;
+    border-radius:6px; display:flex; gap:.55rem; align-items:baseline;
+  }
+  .toc a .num{ color:var(--ink-400); font-family:"IBM Plex Mono",monospace; font-size:.72rem; min-width:1.1em; }
+  .toc a:hover{ background:var(--surface-1); color:var(--ink-900); }
+  .toc a.active{ background:var(--accent-soft); color:var(--accent-strong); font-weight:600; }
+  .toc a.active .num{ color:var(--accent-strong); }
+
+  main{ padding:2.4rem 3rem 6rem; min-width:0; }
+  header.doc-head{ border-bottom:1px solid var(--line); padding-bottom:1.6rem; margin-bottom:2.6rem; }
+  .eyebrow{ font-size:.74rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-strong); font-weight:600; margin-bottom:.6rem; }
+  h1.title{ font-size:2.05rem; line-height:1.15; max-width:22ch; }
+  .dek{ margin-top:.7rem; font-size:1.05rem; color:var(--ink-600); max-width:58ch; }
+  .meta-row{ display:flex; gap:1.6rem; flex-wrap:wrap; margin-top:1.3rem; font-size:.82rem; color:var(--ink-400); }
+  .meta-row b{ color:var(--ink-700); font-weight:600; }
+
+  section.doc-section{ margin-bottom:3.4rem; scroll-margin-top:1.5rem; }
+  .sec-head{ display:flex; align-items:baseline; gap:.7rem; margin-bottom:1.1rem; }
+  .sec-num{ font-family:"IBM Plex Mono",monospace; color:var(--accent); font-size:.95rem; font-weight:600; }
+  h2{ font-size:1.42rem; }
+  h3{ font-size:1.07rem; margin:1.6rem 0 .7rem; color:var(--ink-900); }
+  .subhead{ font-size:.95rem; color:var(--ink-600); margin:-.4rem 0 1.2rem; max-width:60ch; }
+
+  .callout{ border-left:3px solid var(--accent); background:var(--accent-soft); padding:.9rem 1.1rem; border-radius:0 8px 8px 0; margin:1.1rem 0; }
+  .callout p{ margin:0; color:var(--ink-900); max-width:none; }
+  .callout .k{ font-weight:600; color:var(--accent-strong); font-family:"IBM Plex Sans Condensed",sans-serif; font-size:.78rem; letter-spacing:.05em; text-transform:uppercase; display:block; margin-bottom:.3rem; }
+
+  .decision{ display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin:1.2rem 0; }
+  .decision .opt{ border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem; background:var(--surface-1); }
+  .decision .opt.chosen{ border-color:var(--accent); box-shadow: inset 0 0 0 1px var(--accent); background:var(--accent-soft); }
+  .decision .opt h4{ font-size:.9rem; display:flex; align-items:center; gap:.5rem; }
+  .decision .opt p{ font-size:.88rem; margin:.5rem 0 0; }
+  .pill{ font-size:.65rem; text-transform:uppercase; letter-spacing:.06em; font-weight:700; padding:.15rem .5rem; border-radius:99px; background:var(--accent); color:var(--surface-0); }
+
+  .flow{ display:flex; align-items:stretch; gap:0; overflow-x:auto; margin:1.4rem 0; padding-bottom:.6rem; }
+  .flow-step{ flex:1 0 150px; border:1px solid var(--line); background:var(--surface-1); border-radius:10px; padding:.9rem 1rem; position:relative; }
+  .flow-step .n{ font-family:"IBM Plex Mono",monospace; font-size:.72rem; color:var(--accent-strong); font-weight:600; }
+  .flow-step h4{ font-size:.88rem; margin:.35rem 0 .3rem; }
+  .flow-step p{ font-size:.78rem; margin:0; max-width:none; color:var(--ink-600); }
+  .flow-arrow{ flex:none; width:34px; display:flex; align-items:center; justify-content:center; color:var(--ink-400); }
+
+  figure.diagram{ margin:1.4rem 0; border:1px solid var(--line); border-radius:12px; background:var(--surface-1); padding:1.2rem 1.4rem 1rem; overflow-x:auto; }
+  figure.diagram svg{ display:block; min-width:640px; }
+  figcaption{ font-size:.78rem; color:var(--ink-400); margin-top:.7rem; text-align:center; }
+
+  table.data{ width:100%; border-collapse:collapse; font-size:.85rem; margin:1.2rem 0; }
+  table.data th{ text-align:left; font-family:"IBM Plex Sans Condensed",sans-serif; text-transform:uppercase; letter-spacing:.04em; font-size:.7rem; color:var(--ink-400); font-weight:600; padding:.5rem .7rem; border-bottom:1px solid var(--line); }
+  table.data td{ padding:.6rem .7rem; border-bottom:1px solid var(--line); color:var(--ink-700); vertical-align:top; }
+  table.data tr:last-child td{ border-bottom:none; }
+  table.data td.n{ color:var(--ink-900); font-weight:600; }
+  .tbl-wrap{ overflow-x:auto; }
+
+  .grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .grid-3{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+
+  .kpi-row{ display:grid; grid-template-columns:repeat(4,1fr); gap:1rem; margin:1.2rem 0 1.6rem; }
+  .kpi{ border:1px solid var(--line); border-radius:10px; padding:.9rem 1rem; background:var(--surface-1); }
+  .kpi .lbl{ font-size:.68rem; text-transform:uppercase; letter-spacing:.05em; color:var(--ink-400); font-weight:600; }
+  .kpi .kpi-num{ font-size:1.5rem; font-weight:600; color:var(--ink-900); display:block; margin-top:.25rem; }
+  .kpi .delta{ font-size:.74rem; color:var(--accent-strong); }
+
+  .chart-card{ border:1px solid var(--line); border-radius:12px; background:var(--surface-1); padding:1.1rem 1.2rem; }
+  .chart-card h4{ font-size:.85rem; margin:0 0 .2rem; }
+  .chart-card .sub{ font-size:.74rem; color:var(--ink-400); margin-bottom:.7rem; }
+  .spark-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:.8rem; margin:1.2rem 0; }
+  .spark{ border:1px solid var(--line); border-radius:10px; background:var(--surface-1); padding:.75rem .85rem; }
+  .spark .top{ display:flex; justify-content:space-between; align-items:baseline; margin-bottom:.35rem; }
+  .spark .name{ font-size:.76rem; font-weight:600; color:var(--ink-700); font-family:"IBM Plex Sans Condensed",sans-serif; }
+  .spark .val{ font-size:.92rem; font-weight:600; color:var(--ink-900); }
+  .spark .unit{ font-size:.65rem; color:var(--ink-400); }
+  .spark svg{ display:block; width:100%; height:34px; }
+  .tooltip{ position:absolute; pointer-events:none; background:var(--ink-900); color:var(--surface-0); font-size:.72rem; padding:.3rem .5rem; border-radius:6px; font-family:"IBM Plex Mono",monospace; transform:translate(-50%,-130%); white-space:nowrap; opacity:0; transition:opacity .1s; z-index:5; }
+  .chart-wrap{ position:relative; }
+
+  .schema{ background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; font-size:.78rem; line-height:1.6; overflow-x:auto; color:var(--ink-700); }
+  .schema .k{ color:var(--accent-strong); }
+  .schema .s{ color:var(--ink-600); }
+  .schema .p{ color:var(--ink-400); }
+
+  .role-badge{ display:inline-flex; align-items:center; gap:.3rem; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:.15rem .55rem; border-radius:99px; }
+  .role-super{ background:var(--accent-soft); color:var(--accent-strong); }
+  .role-analyst{ background:var(--surface-2); color:var(--ink-600); }
+
+  .check-list{ list-style:none; margin:1rem 0; padding:0; display:flex; flex-direction:column; gap:.6rem; }
+  .check-list li{ display:flex; gap:.7rem; align-items:flex-start; font-size:.9rem; color:var(--ink-700); }
+  .check-list li .mk{ flex:none; width:18px; height:18px; margin-top:.15rem; border-radius:5px; background:var(--accent); color:var(--surface-0); display:flex; align-items:center; justify-content:center; font-size:.65rem; font-weight:700; }
+  .check-list b{ color:var(--ink-900); }
+
+  .math-box{ font-family:"IBM Plex Mono",monospace; font-size:.83rem; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:1rem 1.2rem; color:var(--ink-700); line-height:1.9; }
+  .math-box .r{ color:var(--accent-strong); font-weight:600; }
+
+  .status-tag{ font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; padding:.15rem .5rem; border-radius:6px; }
+  .st-good{ background:var(--accent-soft); color:var(--accent-strong); }
+  .st-warn{ background:var(--warn-soft); color:var(--warn); }
+  .st-crit{ background:var(--crit-soft); color:var(--crit); }
+
+  footer.doc-foot{ border-top:1px solid var(--line); margin-top:3rem; padding-top:1.4rem; font-size:.8rem; color:var(--ink-400); }
+
+  @media (max-width:980px){
+    .shell{ grid-template-columns:1fr; }
+    .toc{ position:relative; height:auto; border-right:none; border-bottom:1px solid var(--line); }
+    main{ padding:2rem 1.2rem 4rem; }
+    .decision, .grid-2, .grid-3, .kpi-row{ grid-template-columns:1fr; }
+    .spark-grid{ grid-template-columns:1fr 1fr; }
+  }
+</style>
+
+<div class="callout" style="margin:1.4rem 3rem 0"><span class="k">2026-08-29 — read this before anything else in the document below</span><p>This is the <b>original</b> technical design, kept as-is for its reasoning, not updated to match later decisions. Several specifics here are superseded: it still describes 5 onboarding screens (now 10), an emailed OTP-free contextual check that doesn't exist yet in this version, no location/network/security-question gate at all, "name" instead of "first name," and no account/password mechanism. <b>The Rollout Plan and Build Spec are the authoritative record of what changed and why</b> — per the Agent Briefing's document map, this file is for understanding the original reasoning only, never for a literal schema/endpoint/field name. If anything below conflicts with the Build Spec, the Build Spec wins, always.</p></div>
+
+<div class="shell">
+  <aside class="toc">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 26 26" fill="none"><path d="M13 2 L23 6.5 V13.5 C23 19 18.5 22.7 13 24 C7.5 22.7 3 19 3 13.5 V6.5 Z" stroke="var(--accent)" stroke-width="1.6"/><path d="M8.5 13 L11.5 16 L18 9" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <div class="brand-name">GuardianX</div>
+        <div class="brand-sub">Telemetry Pipeline Spec</div>
+      </div>
+    </div>
+    <nav id="tocnav">
+      <a href="#overview"><span class="num">00</span>Overview</a>
+      <a href="#onboarding"><span class="num">01</span>Onboarding Flow</a>
+      <a href="#architecture"><span class="num">02</span>Collection Architecture</a>
+      <a href="#features"><span class="num">03</span>Feature Specification</a>
+      <a href="#transport"><span class="num">04</span>Transport &amp; Storage</a>
+      <a href="#admin"><span class="num">05</span>Admin Access Model</a>
+      <a href="#analytics"><span class="num">06</span>Analytics Dashboard</a>
+      <a href="#scalability"><span class="num">07</span>Scalability at 50 Concurrent</a>
+      <a href="#accuracy"><span class="num">08</span>Data Accuracy Safeguards</a>
+      <a href="#summary"><span class="num">09</span>Build Order</a>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="doc-head">
+      <div class="eyebrow">Stage 1 — Data Collection System</div>
+      <h1 class="title">Collecting clean behavioral data without breaking under load</h1>
+      <p class="dek">A technical design for the desktop agent, transport, admin console, and analytics layer that will produce the labeled training set for GuardianX's frozen behavioral-anomaly model.</p>
+      <div class="meta-row">
+        <span><b>Status</b> Draft for review</span>
+        <span><b>Depends on</b> Frozen NN decision (approved)</span>
+        <span><b>Scope</b> Enrollment → Collection → Admin review</span>
+      </div>
+    </header>
+
+    <!-- 00 OVERVIEW -->
+    <section class="doc-section" id="overview">
+      <div class="sec-head"><span class="sec-num">00</span><h2>Overview</h2></div>
+      <p>This is the first system you build, and it exists for one reason: the neural network you and your doctor agreed on is only as good as the labeled behavioral data it's trained on. Everything below is designed around that single constraint — get clean, correctly-labeled, per-user behavioral signal off real laptops, without the collection process itself introducing noise, bias, or risk.</p>
+      <p>Four questions were raised and each gets a direct answer in this document: whether to send data live or in batches (<a href="#architecture">§02</a>), how admin roles should work (<a href="#admin">§05</a>), whether 50 concurrent users will break the backend (<a href="#scalability">§07</a>), and how to keep the collected data trustworthy (<a href="#accuracy">§08</a>).</p>
+    </section>
+
+    <!-- 01 ONBOARDING -->
+    <section class="doc-section" id="onboarding">
+      <div class="sec-head"><span class="sec-num">01</span><h2>Onboarding Flow</h2></div>
+      <p class="subhead">Five screens, in this order. Nothing collects until the participant explicitly presses Start.</p>
+      <div class="flow">
+        <div class="flow-step"><span class="n">01</span><h4>Install</h4><p>Signed installer places the background agent + a small system-tray icon. No data path is opened yet.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">02</span><h4>Profile</h4><p>Name, age, work field (dropdown: student / developer / designer / office / other). Stored once, linked to a generated participant ID.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">03</span><h4>Instructions</h4><p>Plain-language screen: what's measured, what's <b>not</b> measured (never keystroke content, never screenshots), how long, how to pause/uninstall.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">04</span><h4>Consent</h4><p>Terms &amp; conditions text, checkbox required to enable Start. Consent is versioned and timestamped, not just a boolean.</p></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="n">05</span><h4>Collecting</h4><p>Tray icon turns from grey to the accent color. A one-click Pause is always reachable from the tray.</p></div>
+      </div>
+      <div class="callout">
+        <span class="k">Why versioned consent, not a checkbox</span>
+        <p>If you ever change what's collected (say you add feature 9's screen-zone heatmap later), participants under the old consent text shouldn't silently start contributing data under new terms. Store <code>consent_version</code> + <code>agreed_at</code> per participant, and gate any new feature behind a re-consent prompt.</p>
+      </div>
+      <h3>What the profile form is actually for</h3>
+      <p>Name/age/field aren't features for the model — the model only ever sees behavioral signal. They exist so that later, if the anomaly model performs worse for one demographic slice (e.g. it's less confident distinguishing two 19-year-old CS students who both type fast), you can find that out. Keep them in a separate <code>participants</code> table, never joined into the feature vectors the model trains on.</p>
+    </section>
+
+    <!-- 02 ARCHITECTURE -->
+    <section class="doc-section" id="architecture">
+      <div class="sec-head"><span class="sec-num">02</span><h2>Collection Architecture</h2></div>
+      <p class="subhead">Your question was live streaming vs. send-at-session-end. Neither, on its own, is right.</p>
+
+      <div class="decision">
+        <div class="opt">
+          <h4>Live, per-event streaming</h4>
+          <p>Every keystroke/click opens a network call. Needless server load for data that isn't used in real time at this stage, and it's the easiest design to accidentally overwhelm with 50 concurrent laptops.</p>
+        </div>
+        <div class="opt">
+          <h4>Everything held until session end</h4>
+          <p>One clean upload — but a crash, a dead battery, or someone closing the lid loses the <em>entire</em> session's data. For a training-data pipeline, that's the worst possible failure mode.</p>
+        </div>
+      </div>
+      <div class="decision" style="margin-top:-.3rem">
+        <div class="opt chosen" style="grid-column:1 / -1">
+          <h4>Buffered micro-batches <span class="pill">Chosen</span></h4>
+          <p>The agent computes rolling feature values locally over short epochs (60 seconds), queues each epoch row in a local SQLite buffer, and flushes the queue on a timer <b>and</b> on session end <b>and</b> on reconnect after any network gap. Nothing is lost, and nothing is sent more often than once a minute per user.</p>
+        </div>
+      </div>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 980 260" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Condensed, sans-serif">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-400)"/>
+            </marker>
+          </defs>
+          <g stroke="var(--line)" fill="var(--surface-2)">
+            <rect x="10" y="90" width="140" height="80" rx="10"/>
+            <rect x="200" y="90" width="140" height="80" rx="10"/>
+            <rect x="390" y="20" width="150" height="80" rx="10"/>
+            <rect x="390" y="160" width="150" height="80" rx="10"/>
+            <rect x="590" y="90" width="140" height="80" rx="10"/>
+            <rect x="780" y="90" width="180" height="80" rx="10"/>
+          </g>
+          <g fill="var(--ink-900)" font-size="13" font-weight="600">
+            <text x="80" y="124" text-anchor="middle">Client</text>
+            <text x="80" y="142" text-anchor="middle" font-size="11" font-weight="400" fill="var(--ink-600)">OS hooks</text>
+            <text x="270" y="124" text-anchor="middle">Local buffer</text>
+            <text x="270" y="142" text-anchor="middle" font-size="11" font-weight="400" fill="var(--ink-600)">SQLite, epoch rows</text>
+            <text x="465" y="54" text-anchor="middle">Timer 60s</text>
+            <text x="465" y="72" text-anchor="middle" font-size="11" font-weight="400" fill="var(--ink-600)">flush trigger</text>
+            <text x="465" y="194" text-anchor="middle">Session end</text>
+            <text x="465" y="212" text-anchor="middle" font-size="11" font-weight="400" fill="var(--ink-600)">+ reconnect</text>
+            <text x="660" y="124" text-anchor="middle">Ingestion API</text>
+            <text x="660" y="142" text-anchor="middle" font-size="11" font-weight="400" fill="var(--ink-600)">HTTPS, async</text>
+            <text x="870" y="124" text-anchor="middle">Postgres</text>
+            <text x="870" y="142" text-anchor="middle" font-size="11" font-weight="400" fill="var(--ink-600)">raw + session summary</text>
+          </g>
+          <g stroke="var(--ink-400)" stroke-width="1.6" fill="none" marker-end="url(#arrow)">
+            <path d="M150 130 H198"/>
+            <path d="M340 115 C365 100, 370 75, 388 60"/>
+            <path d="M340 150 C365 165, 370 190, 388 200"/>
+            <path d="M540 60 C560 75, 570 95, 588 115"/>
+            <path d="M540 200 C560 185, 570 165, 588 135"/>
+            <path d="M730 130 H778"/>
+          </g>
+        </svg>
+        <figcaption>Fig. 1 — Epoch features are aggregated on-device; raw keystrokes and mouse coordinates never leave the laptop. Only derived metrics are transmitted.</figcaption>
+      </figure>
+
+      <div class="callout">
+        <span class="k">The privacy side-effect</span>
+        <p>Because feature extraction happens locally and only the derived numbers (WPM, click rate, latency…) are sent, you never transmit what someone typed or exact screen coordinates — only timing and frequency statistics. That's a stronger consent story for your ethics/IRB-style approval, and it removes an entire category of "what if this data leaks" risk.</p>
+      </div>
+    </section>
+
+    <!-- 03 FEATURES -->
+    <section class="doc-section" id="features">
+      <div class="sec-head"><span class="sec-num">03</span><h2>Feature Specification</h2></div>
+      <p class="subhead">Your nine features, with how each is measured and — for the three that are hardware- or resolution-dependent — how it's normalized so one participant's laptop doesn't skew the data.</p>
+      <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>#</th><th>Feature</th><th>Captured as</th><th>Normalization</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td>Click rate (single/double)</td><td>clicks per epoch, split by type via OS double-click interval</td><td>—</td></tr>
+          <tr><td class="n">2</td><td>Scroll speed</td><td>px/sec, from wheel delta ÷ time</td><td>÷ display DPI scale</td></tr>
+          <tr><td class="n">3</td><td>Typing speed</td><td>WPM + error rate (backspace/delete presses ÷ total keys)</td><td>—</td></tr>
+          <tr><td class="n">4</td><td>Active time</td><td>seconds with input in the epoch (not idle)</td><td>—</td></tr>
+          <tr><td class="n">5</td><td>RAM usage <span class="status-tag st-warn">tentative</span></td><td>process working-set at sample time</td><td><b>% of total system RAM</b>, never raw MB — raw MB isn't comparable across laptops</td></tr>
+          <tr><td class="n">6</td><td>Application time/type</td><td>foreground app + active/idle split, by process name</td><td>mapped to a fixed app-category list (browser / IDE / office / comms / other)</td></tr>
+          <tr><td class="n">7</td><td>Keyboard latency</td><td>key-down → key-up dwell + inter-key flight time, ms</td><td>—</td></tr>
+          <tr><td class="n">8</td><td>Mouse idle time</td><td>longest gap without pointer movement, seconds</td><td>—</td></tr>
+          <tr><td class="n">9</td><td>Screen interaction zones</td><td>click/hover coordinates binned into a fixed grid</td><td><b>relative % of screen</b>, not raw pixels — see below</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <h3>Feature 9 in detail — interaction heatmap</h3>
+      <p>The idea behind "which pixels get used" (top-right close button, bottom-left search bar) is a real, useful signal — but two laptops rarely share a resolution, so raw pixel coordinates from a 1366×768 screen and a 3840×2160 screen aren't comparable. Instead, divide the screen into a fixed <b>10×10 relative grid</b> (each cell = 10% width × 10% height) and count interactions per cell per epoch. That gives a resolution-independent heatmap that's directly comparable across every participant's hardware, and it compresses to 100 small integers per epoch rather than a raw coordinate stream.</p>
+      <figure class="diagram">
+        <svg viewBox="0 0 520 300" xmlns="http://www.w3.org/2000/svg">
+          <g stroke="var(--line)" fill="none"><rect x="10" y="10" width="500" height="280" rx="6"/></g>
+          <g stroke="var(--line)" stroke-width="1">
+            <!-- 10x10 grid lines -->
+            <g id="gridlines"></g>
+          </g>
+          <script><![CDATA[]]></script>
+        </svg>
+        <figcaption>Fig. 2 — Screen binned into a 10×10 relative grid; darker cells indicate higher interaction density for a hypothetical session (top-right and bottom-left corners hot, as expected for a UI with a close button and search bar in those zones).</figcaption>
+      </figure>
+    </section>
+
+    <!-- 04 TRANSPORT -->
+    <section class="doc-section" id="transport">
+      <div class="sec-head"><span class="sec-num">04</span><h2>Transport &amp; Storage</h2></div>
+      <p class="subhead">One epoch batch, as the agent sends it over HTTPS to the ingestion API.</p>
+      <div class="schema">
+<pre style="margin:0"><span class="k">{</span>
+  <span class="k">"batch_id"</span><span class="p">:</span> <span class="s">"5f2a...-uuid"</span><span class="p">,</span>  <span class="p">// idempotency key, prevents double-count on retry</span>
+  <span class="k">"participant_id"</span><span class="p">:</span> <span class="s">"P-00842"</span><span class="p">,</span>
+  <span class="k">"session_id"</span><span class="p">:</span> <span class="s">"S-2f9c..."</span><span class="p">,</span>
+  <span class="k">"epoch_start"</span><span class="p">:</span> <span class="s">"2026-08-26T09:41:00Z"</span><span class="p">,</span>
+  <span class="k">"epoch_end"</span><span class="p">:</span>   <span class="s">"2026-08-26T09:42:00Z"</span><span class="p">,</span>
+  <span class="k">"client_clock_offset_ms"</span><span class="p">:</span> <span class="s">120</span><span class="p">,</span>
+  <span class="k">"features"</span><span class="p">: {</span>
+    <span class="k">"click_rate_single"</span><span class="p">:</span> <span class="s">12.4</span><span class="p">,</span> <span class="k">"click_rate_double"</span><span class="p">:</span> <span class="s">1.2</span><span class="p">,</span>
+    <span class="k">"scroll_px_s"</span><span class="p">:</span> <span class="s">340.5</span><span class="p">,</span>
+    <span class="k">"typing_wpm"</span><span class="p">:</span> <span class="s">58.2</span><span class="p">,</span> <span class="k">"typing_error_rate"</span><span class="p">:</span> <span class="s">0.04</span><span class="p">,</span>
+    <span class="k">"active_time_s"</span><span class="p">:</span> <span class="s">55</span><span class="p">,</span>
+    <span class="k">"ram_pct"</span><span class="p">:</span> <span class="s">42.1</span><span class="p">,</span>
+    <span class="k">"app_category"</span><span class="p">:</span> <span class="s">"ide"</span><span class="p">,</span> <span class="k">"app_state"</span><span class="p">:</span> <span class="s">"active"</span><span class="p">,</span>
+    <span class="k">"keyboard_latency_ms"</span><span class="p">:</span> <span class="s">118</span><span class="p">,</span>
+    <span class="k">"mouse_idle_s"</span><span class="p">:</span> <span class="s">3.2</span><span class="p">,</span>
+    <span class="k">"heatmap_grid"</span><span class="p">:</span> <span class="s">[[0,2,1,...],...]</span>  <span class="p">// 10×10</span>
+  <span class="k">}</span>
+<span class="k">}</span></pre>
+      </div>
+      <p style="margin-top:1rem"><code>client_clock_offset_ms</code> matters more than it looks — see <a href="#accuracy">§08</a> on why you need it to catch bad timestamps before they reach the training set.</p>
+      <h3>Storage shape</h3>
+      <p>Two tables, not one: a <code>raw_epochs</code> table (append-only, exactly what's shown above) for reprocessing and future feature engineering, and a <code>session_summary</code> table (one row per session — mean/median/std per feature) that the admin dashboard queries, so dashboard charts never have to aggregate millions of raw rows on the fly.</p>
+    </section>
+
+    <!-- 05 ADMIN -->
+    <section class="doc-section" id="admin">
+      <div class="sec-head"><span class="sec-num">05</span><h2>Admin Access Model</h2></div>
+      <p class="subhead">Two roles cover everything you described — give people access, not everyone the same access.</p>
+      <div class="tbl-wrap">
+      <table class="data">
+        <thead><tr><th>Capability</th><th><span class="role-badge role-super">Super Admin</span></th><th><span class="role-badge role-analyst">Analyst</span></th></tr></thead>
+        <tbody>
+          <tr><td>View per-user sessions &amp; analytics</td><td class="n">✓</td><td class="n">✓</td></tr>
+          <tr><td>Export raw/aggregate data</td><td class="n">✓</td><td class="n">✓ (aggregate only)</td></tr>
+          <tr><td>Invite/remove other admins</td><td class="n">✓</td><td>—</td></tr>
+          <tr><td>Edit consent text / feature config</td><td class="n">✓</td><td>—</td></tr>
+          <tr><td>Delete a participant's data</td><td class="n">✓</td><td>—</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>Implementation: a <code>role</code> column on the admin users table (<code>super_admin</code> / <code>analyst</code>), passwords hashed with bcrypt/argon2, sessions via signed JWT or server-side session cookie, and every admin API route checked against role before it runs — not just hidden in the UI. Log every export and every delete with who/when, since "who accessed participant data" is exactly the kind of question your doctor or an ethics review will ask.</p>
+    </section>
+
+    <!-- 06 ANALYTICS -->
+    <section class="doc-section" id="analytics">
+      <div class="sec-head"><span class="sec-num">06</span><h2>Analytics Dashboard</h2></div>
+      <p class="subhead">The extra analysis view, sitting above the per-user session list — a mockup with representative numbers.</p>
+
+      <div class="kpi-row">
+        <div class="kpi"><span class="lbl">Participants enrolled</span><span class="kpi-num">100</span><span class="delta">+4 this week</span></div>
+        <div class="kpi"><span class="lbl">Sessions today</span><span class="kpi-num">61</span><span class="delta">vs 58 avg</span></div>
+        <div class="kpi"><span class="lbl">Active right now</span><span class="kpi-num">17</span><span class="delta">of 100</span></div>
+        <div class="kpi"><span class="lbl">Avg session length</span><span class="kpi-num">42<span class="unit" style="font-size:.9rem;font-weight:400"> min</span></span><span class="delta">today</span></div>
+      </div>
+
+      <div class="chart-card">
+        <h4>Sessions per day</h4>
+        <div class="sub">Last 14 days · count of completed sessions across all participants</div>
+        <div class="chart-wrap">
+          <svg id="barChart" viewBox="0 0 900 220" width="100%" height="220"></svg>
+          <div class="tooltip" id="barTip"></div>
+        </div>
+      </div>
+
+      <h3 style="margin-top:1.8rem">Average value per feature, per day</h3>
+      <p>Nine features share almost no common unit (WPM vs. milliseconds vs. percent), so one shared-axis line chart would force everything onto a meaningless common scale. Small multiples, each self-scaled, keep every feature's own trend legible:</p>
+      <div class="spark-grid" id="sparkGrid"></div>
+    </section>
+
+    <!-- 07 SCALABILITY -->
+    <section class="doc-section" id="scalability">
+      <div class="sec-head"><span class="sec-num">07</span><h2>Scalability at 50 Concurrent</h2></div>
+      <p class="subhead">Direct answer: no, 100 registered / 50 concurrent will not crash a correctly-built system — and here's the arithmetic, not just reassurance.</p>
+      <div class="math-box">
+because each client sends a batch every 60s (§02), not per keystroke:<br>
+&nbsp;&nbsp;50 concurrent users × 1 request / 60s = <span class="r">0.83 requests/sec</span> average<br>
+&nbsp;&nbsp;each batch ≈ 2–4 KB JSON (Fig. shown in §04) →<span class="r"> ~3 KB/sec</span> total inbound throughput<br>
+&nbsp;&nbsp;a single small VM (2 vCPU) with an async web framework handles<br>
+&nbsp;&nbsp;<span class="r">1,000–5,000+ req/sec</span> comfortably — this workload is ~0.02% of that capacity
+      </div>
+      <p style="margin-top:1.2rem">So the question isn't really "can it handle 50 users" — it's "did you avoid the three specific mistakes that make small systems fall over":</p>
+      <ul class="check-list">
+        <li><span class="mk">1</span><span><b>Use an async framework</b> (FastAPI/Node), not a synchronous dev server — a blocking request handler is what turns 50 users into a queue of 50 stalled connections.</span></li>
+        <li><span class="mk">2</span><span><b>Connection-pool the database</b> — 50 simultaneous writers opening 50 raw connections is the classic way a Postgres/MySQL box chokes; a pool of 10–20 reused connections handles this load without strain.</span></li>
+        <li><span class="mk">3</span><span><b>Never write raw per-keystroke events over the network</b> — the epoch-aggregation decision in §02 is what keeps payload size and request volume this small in the first place.</span></li>
+      </ul>
+      <div class="callout">
+        <span class="k">Before demo day</span>
+        <p>Don't take this on faith — run a 10-minute load test with a free tool like <code>locust</code> or <code>k6</code>, simulating 50 virtual clients posting a batch every 60s, against whatever machine you'll actually demo on. Empirical headroom beats a napkin calculation when your doctor asks "what if it's 200 users next semester."</p>
+      </div>
+    </section>
+
+    <!-- 08 ACCURACY -->
+    <section class="doc-section" id="accuracy">
+      <div class="sec-head"><span class="sec-num">08</span><h2>Data Accuracy Safeguards</h2></div>
+      <p class="subhead">Six checks, applied in order from the client to the training set. Skipping any one of these lets bad rows quietly become bad training data.</p>
+      <ul class="check-list">
+        <li><span class="mk">1</span><span><b>Bounds-check on ingest.</b> WPM outside 0–220, negative durations, percentages outside 0–100 — reject or flag, never silently accept. A stuck key or a hook misfire produces exactly this kind of garbage.</span></li>
+        <li><span class="mk">2</span><span><b>Clock-skew detection.</b> Every batch carries <code>client_clock_offset_ms</code> (§04); the server compares client-declared time against receipt time and flags batches with implausible drift before they're trusted as correctly-ordered.</span></li>
+        <li><span class="mk">3</span><span><b>Idempotent batches.</b> <code>batch_id</code> as a dedup key — a retried upload after a dropped connection must never get counted twice.</span></li>
+        <li><span class="mk">4</span><span><b>Hardware-relative normalization.</b> RAM as % not MB, heatmap as grid % not pixels (§03) — otherwise "different laptop" looks like "different behavior" to the model.</span></li>
+        <li><span class="mk">5</span><span><b>Minimum-viable-session threshold.</b> Discard sessions under ~60 seconds or with near-zero interaction events before they enter the training set — they're noise, not signal.</span></li>
+        <li><span class="mk">6</span><span><b>Pilot-phase manual audit.</b> For your first ~10 participants, have them run a short scripted task (type a fixed paragraph, click a fixed sequence) and compare the agent's reported WPM/click-rate against a stopwatch/manual count — this catches measurement bugs before they're baked into 100 people's data.</span></span></li>
+      </ul>
+    </section>
+
+    <!-- 09 SUMMARY -->
+    <section class="doc-section" id="summary">
+      <div class="sec-head"><span class="sec-num">09</span><h2>Build Order</h2></div>
+      <p>If you're picking where to start coding: (1) the client agent's local feature extraction + SQLite buffer, since you can unit-test this offline against your own laptop before any server exists; (2) the ingestion API with bounds-checking, since it's small and lets you validate the whole pipeline end-to-end with one test participant; (3) admin auth + the per-user session view; (4) the analytics/charts layer last — it's the least risky piece and the one your doctor is least likely to scrutinize before the data itself.</p>
+    </section>
+
+    <footer class="doc-foot">GuardianX — Stage 1 technical design · data collection system · prepared for advisor review · superseded in several places by the Rollout Plan and Build Spec, see the callout at the top of this document</footer>
+  </main>
+</div>
+
+<script>
+(function(){
+  // scroll-spy
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tocnav a'));
+  var sections = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var pos = window.scrollY + 140;
+    var current = sections[0];
+    for (var i=0;i<sections.length;i++){ if (sections[i] && sections[i].offsetTop <= pos) current = sections[i]; }
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === '#'+current.id); });
+  }
+  document.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // Fig. 2 grid lines
+  var gl = document.getElementById('gridlines');
+  if (gl){
+    var html = '';
+    var hot = {"9,0":.85,"8,0":.55,"9,1":.4,"0,9":.7,"1,9":.5,"0,8":.35,"4,4":.15,"5,5":.2};
+    for (var c=0;c<10;c++){
+      for (var r=0;r<10;r++){
+        var x = 10 + c*50, y = 10 + r*28;
+        var key = c+","+r;
+        var op = hot[key] || (Math.random()*0.08);
+        html += '<rect x="'+x+'" y="'+y+'" width="50" height="28" fill="var(--accent)" fill-opacity="'+op.toFixed(2)+'" stroke="var(--line)" stroke-width="0.5"/>';
+      }
+    }
+    gl.innerHTML = html;
+  }
+
+  // Bar chart: sessions per day, last 14 days
+  var days = ['Aug 13','14','15','16','17','18','19','20','21','22','23','24','25','26'];
+  var vals = [44,49,52,38,61,58,55,60,63,59,41,57,58,61];
+  (function(){
+    var svg = document.getElementById('barChart');
+    var W=900,H=220,padL=34,padR=10,padT=14,padB=28;
+    var plotW = W-padL-padR, plotH = H-padT-padB;
+    var max = Math.max.apply(null, vals)*1.15;
+    var n = vals.length, gap=8;
+    var bw = (plotW - gap*(n-1))/n;
+    var ns='http://www.w3.org/2000/svg';
+    function el(t,a){ var e=document.createElementNS(ns,t); for(var k in a) e.setAttribute(k,a[k]); return e; }
+    // gridlines
+    for (var g=0; g<=3; g++){
+      var gy = padT + plotH - (plotH*g/3);
+      svg.appendChild(el('line',{x1:padL,x2:W-padR,y1:gy,y2:gy,stroke:'var(--line)','stroke-width':1}));
+    }
+    vals.forEach(function(v,i){
+      var x = padL + i*(bw+gap);
+      var h = (v/max)*plotH;
+      var y = padT + plotH - h;
+      var bar = el('rect',{x:x,y:y,width:bw,height:h,rx:4,fill:'var(--accent)', 'data-i':i});
+      svg.appendChild(bar);
+      if (i%2===0){
+        var lbl = el('text',{x:x+bw/2,y:H-8,'text-anchor':'middle',fill:'var(--ink-400)','font-size':11,'font-family':'IBM Plex Mono, monospace'});
+        lbl.textContent = days[i];
+        svg.appendChild(lbl);
+      }
+      bar.addEventListener('mousemove', function(ev){
+        var i2 = +this.getAttribute('data-i');
+        var tip = document.getElementById('barTip');
+        var rect = svg.getBoundingClientRect();
+        tip.style.opacity=1;
+        tip.style.left = (ev.clientX - rect.left) + 'px';
+        tip.style.top = (ev.clientY - rect.top) + 'px';
+        tip.textContent = days[i2] + '  ·  ' + vals[i2] + ' sessions';
+      });
+      bar.addEventListener('mouseleave', function(){ document.getElementById('barTip').style.opacity=0; });
+    });
+  })();
+
+  // Sparkline small multiples
+  var features = [
+    {name:'Click rate', unit:'clicks/min', data:[10,11,9,12,13,12,14], val:'13.1'},
+    {name:'Scroll speed', unit:'px/s', data:[300,320,310,340,335,350,341], val:'341'},
+    {name:'Typing speed', unit:'WPM', data:[52,54,53,57,56,58,58], val:'58.0'},
+    {name:'Active time', unit:'% of session', data:[70,68,72,74,73,75,74], val:'74%'},
+    {name:'RAM usage', unit:'% of system', data:[38,40,39,41,42,41,42], val:'42%'},
+    {name:'Keyboard latency', unit:'ms', data:[130,126,124,120,119,117,118], val:'118'},
+    {name:'Mouse idle', unit:'sec avg', data:[4.1,3.9,3.8,3.5,3.4,3.3,3.2], val:'3.2s'},
+    {name:'App active/idle', unit:'% active', data:[80,79,81,83,82,84,85], val:'85%'},
+    {name:'Zone concentration', unit:'top-cell %', data:[22,24,23,26,27,26,28], val:'28%'}
+  ];
+  var grid = document.getElementById('sparkGrid');
+  var ns='http://www.w3.org/2000/svg';
+  features.forEach(function(f){
+    var card = document.createElement('div'); card.className='spark';
+    var top = document.createElement('div'); top.className='top';
+    top.innerHTML = '<span class="name">'+f.name+'</span><span><span class="val">'+f.val+'</span> <span class="unit">'+f.unit+'</span></span>';
+    card.appendChild(top);
+    var svg = document.createElementNS(ns,'svg'); svg.setAttribute('viewBox','0 0 200 34');
+    var min = Math.min.apply(null,f.data), max = Math.max.apply(null,f.data);
+    var rangeVal = (max-min)||1;
+    var pts = f.data.map(function(v,i){
+      var x = 4 + i*(192/(f.data.length-1));
+      var y = 30 - ((v-min)/rangeVal)*24;
+      return [x,y];
+    });
+    var d = pts.map(function(p,i){ return (i===0?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1); }).join(' ');
+    var path = document.createElementNS(ns,'path'); path.setAttribute('d',d); path.setAttribute('fill','none'); path.setAttribute('stroke','var(--accent)'); path.setAttribute('stroke-width','2'); path.setAttribute('stroke-linecap','round'); path.setAttribute('stroke-linejoin','round');
+    svg.appendChild(path);
+    var last = pts[pts.length-1];
+    var dot = document.createElementNS(ns,'circle'); dot.setAttribute('cx',last[0]); dot.setAttribute('cy',last[1]); dot.setAttribute('r',3); dot.setAttribute('fill','var(--accent-strong)');
+    svg.appendChild(dot);
+    card.appendChild(svg);
+    grid.appendChild(card);
+  });
+})();
+</script>

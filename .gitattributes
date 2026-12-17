@@ -1,0 +1,11 @@
+# Line endings are MIXED PER FILE in this project, deliberately and by rule: some
+# sources are LF (collector.py, session_controller.py, tray.py) and others CRLF
+# (main.py, sqlite_store.py, build_spec.html). The engineering rule is "never change
+# the line-ending style of a file", because a whole-file EOL flip buries a real change
+# in a diff of every line.
+#
+# `* -text` disables Git's end-of-line conversion entirely, so every file round-trips
+# byte-for-byte through commit and checkout. That is also what makes MANIFEST.sha256
+# verifiable against a fresh clone: with conversion enabled, a checkout on Windows
+# would rewrite LF files to CRLF and every hash in the manifest would be wrong.
+* -text

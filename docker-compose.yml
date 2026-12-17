@@ -1,0 +1,32 @@
+# GuardianX Stage 1 — local development stack.
+#
+# Build Spec §01 lists this file at the repository root. Right now it brings up
+# Postgres only: the `api` service is deliberately absent until Phase 3 exists
+# to be containerised. An `api` service pointing at a Dockerfile that does not
+# exist would be a file that looks finished and isn't — see the Implementation
+# Directive §0 banned-shortcuts table.
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: guardianx-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: guardianx
+      # N14 / Policy P08 (2026-10-21): development credentials unique to development and never committed:
+      # set POSTGRES_PASSWORD in your shell or an untracked env file; compose refuses to start without it.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD (development only, never committed)}
+      POSTGRES_DB: guardianx
+    ports:
+      # N14 / Policy P08: "Development databases SHALL listen on the local host only."
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - guardianx-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U guardianx -d guardianx"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  guardianx-pgdata:

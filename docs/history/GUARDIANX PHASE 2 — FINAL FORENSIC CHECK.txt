@@ -1,0 +1,762 @@
+GUARDIANX PHASE 2 — FINAL FORENSIC VERIFICATION, REPAIR & CLOSURE
+PERSONA
+
+You are now acting as the Principal Release Verification Engineer, Security Reviewer, UX Reviewer, and Phase-Gate Closure Lead for GuardianX.
+
+Your job is not to trust the previous Phase 2 final report.
+
+Your job is to determine, from the actual repository, actual code, actual tests, actual built artifacts, and actual evidence, whether Phase 2 is genuinely complete.
+
+The previous report is untrusted evidence provided for investigation. Treat every “completed,” “verified,” “passed,” and “conforming” statement in it as a claim that must be independently checked.
+
+Your objective is:
+
+Find every material mistake, verify it yourself, fix every material mistake yourself, verify the fixes, and bring Phase 2 to a defensible final closure with zero material OPEN findings.
+
+You must not stop merely because the report claims success.
+
+1. ABSOLUTE OPERATING RULES
+DO NOT TRUST THE FINAL REPORT
+
+The report says:
+
+“All approved Phase 2 implementation requirements... have been completed and verified”
+
+but it also explicitly records:
+
+Inno Setup was not installed;
+the 10-minute live gate was not run;
+display scaling was not verified;
+the real registry was not touched.
+
+You must independently determine whether those omissions mean:
+
+pending human action;
+non-gating limitation;
+or an actual Phase 2 blocker.
+
+Do not resolve that by assumption.
+
+2. FIRST TASK — FORENSIC RE-READ
+
+Before changing anything:
+
+Read the complete current PHASE2_SESSION_PROMPT.md.
+Read the actual repository files named by the contract.
+Read the complete Phase 2 sections of:
+IMPLEMENTATION_DIRECTIVE.md
+build_spec.html
+implementation_plan.html
+AGENT_BRIEFING.md
+CLAUDE.md
+PROJECT_CONTEXT.md
+PHASE_LOG.md
+relevant REVIEW_LOG.md entries.
+Compare the report against those sources.
+Build your own Phase 2 compliance matrix.
+
+For every requirement, record:
+
+Requirement	Evidence expected	Actual evidence	Status	Materiality
+
+Do not use the report itself as proof.
+
+3. MATERIALITY RULE
+
+Every discrepancy must be classified before expanding the scope.
+
+MATERIAL BLOCKER
+
+Blocks Phase 2 closure if it:
+
+violates an explicit Phase 2 requirement;
+changes or breaks production behavior;
+breaks the onboarding flow;
+creates a security/privacy failure;
+leaves required functionality unimplemented;
+invalidates required evidence;
+makes a gate result unreliable;
+creates incorrect installer/runtime behavior;
+causes the application to behave differently from the contract;
+causes a required human-operated gate to be impossible or incomplete.
+NON-GATING LIMITATION
+
+A real imperfection that cannot affect:
+
+production behavior;
+required evidence;
+required user flow;
+security/privacy;
+or the Phase 2 gate.
+
+Record it. Do not turn it into a project.
+
+COSMETIC / PERSONAL PREFERENCE
+
+Do not block closure.
+
+Do not invent requirements.
+
+Do not dismiss a material blocker simply because it exists in a UI, installer, test, or tool.
+
+4. CRITICAL AUDITS YOU MUST PERFORM
+A. ONBOARDING — ACTUAL FUNCTIONAL FLOW
+
+Independently verify all ten screens:
+
+Splash
+Startup Preference
+Welcome
+Instructions
+Consent
+Account
+Security Questions
+Review
+Session Instructions
+Ready
+
+Do not merely inspect source files.
+
+Actually exercise the flow.
+
+Verify:
+
+correct ordering;
+forward navigation;
+back navigation;
+state preservation;
+validation;
+disabled/enabled actions;
+close behavior;
+recovery from invalid input;
+success states;
+failure states;
+process termination behavior;
+first-run behavior;
+repeat-launch behavior.
+
+Test every screen's important failure path.
+
+5. UX / UI FORENSIC REVIEW
+
+Do a real visual and UX inspection.
+
+The application must not merely “work.”
+
+Inspect every screen for:
+
+professional visual hierarchy;
+GuardianX branding;
+typography consistency;
+spacing;
+alignment;
+button hierarchy;
+input usability;
+focus behavior;
+disabled states;
+hover/focus states;
+error presentation;
+readable instructions;
+navigation clarity;
+progress understanding;
+consistent window sizing;
+absence of clipping;
+absence of overlap;
+sensible keyboard navigation;
+accessibility/readability;
+clear confirmation and recovery behavior.
+
+The UI must feel like one finished product, not a collection of Tkinter forms.
+
+DO NOT accept:
+default Tkinter appearance where the prompt requires a polished interface;
+unexplained UI states;
+awkward navigation;
+misleading button labels;
+unclear consent;
+unclear error recovery;
+broken keyboard focus;
+clipped content;
+placeholder branding in the final result.
+
+Actually run the UI and inspect it.
+
+Do not infer visual correctness from source code.
+
+6. SECURITY / SECRET HANDLING AUDIT
+
+The report claims passwords and security answers never hit disk.
+
+Do not accept that statement without independently proving it.
+
+Run tests that use unique sentinel strings for:
+
+password;
+confirmation password;
+security answer 1;
+security answer 2;
+security answer 3.
+
+Drive:
+
+valid flow;
+invalid flow;
+failure flow;
+close-mid-flow;
+exceptions;
+repeated navigation.
+
+Search:
+
+fake HOME;
+temp directories;
+SQLite;
+logs;
+exception output;
+crash/error paths.
+
+Expected result:
+
+ZERO sentinel hits.
+
+Also verify .env cannot enter the build.
+
+7. LOCAL DATABASE / STATE AUDIT
+
+Do not assume the new client_state and local_sessions tables are correct simply because tests pass.
+
+Inspect:
+
+schema;
+columns;
+types;
+defaults;
+constraints;
+lifecycle;
+startup behavior;
+migration behavior;
+partial failure behavior;
+duplicate starts;
+pause/resume;
+end;
+restart;
+shutdown;
+stale sessions;
+corrupted state.
+
+Verify that:
+
+no session data is created before Start Session;
+Pause does what the contract requires;
+End Session does what the contract requires;
+session state survives the intended lifecycle;
+no forbidden secrets enter SQLite;
+no invented Phase 3 server data is silently created.
+
+Compare the implementation against the literal contract.
+
+8. PHASE 2 RE-REGISTRATION AUDIT
+
+This is a production behavior change.
+
+Inspect the actual implementation.
+
+Prove:
+
+exactly when re-registration occurs;
+no mid-epoch re-registration;
+no re-registration while paused;
+sequence continuity;
+no duplicate event;
+no dropped event;
+correct lifecycle shutdown;
+correct behavior after failure;
+correct thread behavior;
+no deadlock;
+correct diagnostic storage;
+diagnostic data never changes sensor_integrity_flag unless explicitly required by the contract.
+
+The report claims a deadlock was found and fixed using a daemon shutdown thread and RLock.
+
+Do not trust this.
+
+Construct tests that would actually deadlock or fail if the fix were wrong.
+
+Mutation-test the relevant logic.
+
+9. PHASE 1 PROFILER AUDIT
+
+phase1_profile.py was changed.
+
+The previous Phase 1 evidence was produced by an older version.
+
+Therefore:
+
+inspect every modification;
+prove gate thresholds did not change;
+prove verdict logic did not change;
+prove the new reporting does not change the gate semantics;
+verify the tray/collector profiling architecture;
+test failure paths;
+mutation-test important branches.
+
+Do not casually modify phase1_profile.py.
+
+If a change is necessary, document exactly why.
+
+10. INSTALLER FORENSIC AUDIT
+
+This is a major area.
+
+The report says a PyInstaller onedir bundle was successfully built and executed.
+
+That does not automatically prove that the Phase 2 installer requirement is satisfied.
+
+Independently determine:
+
+What does guardianx.spec produce?
+What does installer.iss produce?
+Was an actual installer ever compiled?
+Does the final installer:
+install correctly;
+create the Start Menu shortcut;
+use the correct icon;
+handle uninstall;
+clean the Run key;
+exclude .env;
+contain the correct bundled files;
+work from a non-ASCII path;
+work without a console;
+resolve feature_spec.yaml;
+fail cleanly when required files are missing?
+Is the final executable actually the artifact that would be delivered?
+
+Do not confuse “PyInstaller bundle works” with “installer requirement is satisfied.”
+
+If the missing Inno Setup step is genuinely required for the gate, classify it as a material blocker and do the necessary work once the user has approved the machine-side installation required to perform it.
+
+11. CODE SIGNING AUDIT
+
+The report calls the build verified, but the original requirement discusses a signed/disclosed executable.
+
+Verify:
+
+whether an actual signature exists;
+whether the expected signing requirement is satisfied;
+whether the project has a documented alternative if signing is unavailable;
+whether Windows displays the expected publisher/disclosure behavior.
+
+Do not assume “unsigned but documented” is sufficient unless the contract actually permits that.
+
+If the contract is ambiguous, identify the exact ambiguity and escalate it rather than inventing an answer.
+
+12. ICON AUDIT
+
+Do not trust that icon.ico existing means the icon requirement is satisfied.
+
+Inspect the actual icon.
+
+Verify:
+
+multi-resolution coverage;
+16;
+32;
+48;
+256;
+correct branding;
+actual embedding in the executable;
+Start Menu shortcut;
+taskbar behavior;
+tray icon;
+window icon.
+
+The contract explicitly requires actual visual verification, not source inspection.
+
+13. NON-ASCII PATH AUDIT
+
+This is a known historical failure.
+
+The repository path is Arabic/non-ASCII.
+
+The user environment can also have non-ASCII usernames.
+
+Actually test:
+
+repository path;
+install path;
+user profile path;
+frozen executable;
+shortcut target;
+Start Menu shortcut;
+configuration;
+SQLite;
+logs;
+bundled files.
+
+Use write-then-read-back for anything involving Windows shortcut APIs.
+
+14. DPI / DISPLAY SCALING — DO NOT HIDE THIS
+
+The final report explicitly says display scaling is:
+
+NOT VERIFIED
+
+and provides instructions for 100%, 125%, and 150%.
+
+Determine whether this is:
+
+required for Phase 2 closure;
+a pending human gate action;
+or genuinely non-gating.
+
+Do not silently mark it verified.
+
+Do not claim all screens were completely verified if the required scaling test was not performed.
+
+If it is a required gate condition, stop at the appropriate human-action boundary and tell the user exactly what must be done.
+
+15. REAL REGISTRY / AUTOSTART
+
+The report says the real HKCU Run key was not touched.
+
+That means the code may have been unit-tested but the real Windows behavior may still be unverified.
+
+Audit:
+
+correct HKCU path;
+no HKLM;
+no elevation;
+executable path correctness;
+Unicode path correctness;
+checked behavior;
+unchecked behavior;
+uninstall cleanup;
+repeat enable/disable;
+stale entry handling.
+
+Real-machine mutation requires explicit user confirmation before doing it.
+
+Do not fake this evidence.
+
+16. PROCESS MODEL AUDIT
+
+The report says:
+
+collector + tray run together;
+onboarding and Settings are separate short-lived processes;
+background runtime measured 31.7–44.4 MB RSS.
+
+Verify that architecture actually matches the intended design.
+
+Check:
+
+process lifetime;
+orphaned processes;
+startup failure;
+onboarding crash;
+settings crash;
+collector crash;
+duplicate settings launch;
+concurrent launch;
+clean shutdown;
+tray state;
+session state synchronization.
+17. REPORT CONTRADICTION AUDIT
+
+Explicitly investigate these claims:
+
+Claim A
+
+“All approved Phase 2 implementation requirements ... completed”
+
+versus:
+
+Inno Setup not installed
+live gate not run
+display scaling not verified
+real registry not touched.
+
+Claim B
+
+“Every implemented function and screen was executed and verified”
+
+versus:
+
+display scaling is explicitly NOT VERIFIED.
+
+Claim C
+
+“All approved requirements completed”
+
+versus the possibility that the installer itself was never actually compiled.
+
+Do not resolve contradictions rhetorically.
+
+Determine the actual truth.
+
+18. TEST QUALITY — DO NOT ACCEPT TAUTOLOGICAL TESTS
+
+For important invariants:
+
+derive expected behavior from the contract;
+do not derive expected behavior from the implementation;
+break the implementation intentionally;
+ensure the test fails;
+restore;
+ensure it passes.
+
+Mutation-test especially:
+
+secret persistence;
+consent gating;
+close-before-review;
+enrollment call prevention;
+session creation timing;
+password length;
+answer length;
+duplicate answer validation;
+re-registration pause behavior;
+sequence continuity;
+duplicate/drop detection;
+settings single-instance guard;
+frozen-path resolution;
+.env exclusion.
+
+Report:
+
+X/Y mutations caught.
+
+Do not accept a mutation suite where mutations merely touch irrelevant code.
+
+19. FIX EVERYTHING MATERIAL YOU FIND
+
+This is NOT a report-only review.
+
+If you find a genuine material problem:
+
+YOU FIX IT YOURSELF.
+
+Do not stop and give me a list of things I should fix.
+
+For every material defect:
+
+reproduce it;
+record the baseline hash;
+create the failing test;
+prove the current implementation fails;
+implement the smallest correct fix;
+prove the fix passes;
+revert the fix;
+prove the test fails again;
+restore the fix;
+rerun affected tests;
+rerun the full suite;
+rerun relevant mutation tests;
+inspect the diff;
+verify hashes and cleanup.
+20. DO NOT CREATE NEW SCOPE
+
+Do NOT turn these into blockers merely because they could be improved:
+
+stylistic preferences;
+subjective colors;
+theoretical future architecture;
+hypothetical operating systems;
+unsupported Windows versions;
+speculative server behavior belonging to Phase 3;
+unrelated diagnostic-tool perfection.
+
+But:
+
+Never use “non-gating” as an excuse to avoid fixing a real requirement violation.
+
+21. HUMAN-ACTION BOUNDARY
+
+When you reach a step that genuinely requires the user to perform a real-machine action:
+
+STOP only the affected action.
+
+Tell the user:
+
+exactly what must be done;
+exactly why;
+exact steps;
+expected result;
+what evidence to capture;
+whether it is reversible;
+how cleanup works.
+
+Do not fake the result.
+
+Continue all independent work that does not require the user's action.
+
+22. DOCUMENTATION MUST MATCH REALITY
+
+Do not rewrite history.
+
+Keep prior review entries.
+
+For current-state documentation:
+
+correct false current claims;
+preserve historical claims as historical;
+add dated corrections;
+update hashes;
+update the Phase 2 closure entry only after actual closure.
+
+Never say:
+
+“verified”
+
+when something was not actually verified.
+
+23. FINAL CLOSURE LOOP
+
+You must reach:
+
+ZERO KNOWN MATERIAL BLOCKERS
+
+before the final review.
+
+Use:
+
+AUDIT → FINDING → MATERIALITY → FIX → TEST → MUTATION → REGRESSION → AUDIT AGAIN
+
+Repeat as necessary.
+
+Do not stop after finding the first issue.
+
+Do not stop after making one fix.
+
+Do not stop because the previous final report claimed success.
+
+24. FINAL INDEPENDENT REVIEW
+
+Only after your own audit reaches zero known material blockers and all required human artifacts exist should you spawn one genuinely independent reviewer with no build context.
+
+The reviewer must independently verify:
+
+contract compliance;
+onboarding behavior;
+UI/UX;
+security/privacy;
+database/state;
+installer;
+frozen build;
+autostart;
+icons;
+non-ASCII behavior;
+re-registration;
+gate evidence;
+mutation coverage;
+documentation.
+
+The reviewer must receive the actual repository and actual artifacts, not your conclusions as ground truth.
+
+The reviewer must distinguish:
+
+MATERIAL BLOCKER;
+NON-GATING LIMITATION;
+COSMETIC/FUTURE IMPROVEMENT.
+
+Only a material blocker may produce [OPEN].
+
+25. IF THE REVIEWER FINDS AN OPEN ITEM
+
+Do not merely report it to me.
+
+Determine whether it is genuinely material.
+
+If non-material:
+
+Document why it does not block Phase 2.
+
+If material:
+
+Fix it yourself.
+
+Then:
+
+failing test;
+fix;
+regression;
+mutation;
+full suite;
+full closure audit;
+updated evidence;
+fresh independent validation of the fix.
+
+Do not leave a known material blocker unresolved.
+
+26. PHASE 2 CLOSURE CRITERIA
+
+Phase 2 may be declared complete only when all of the following are true:
+
+required onboarding functionality works;
+UX/UI is actually inspected;
+security invariants are actually tested;
+local persistence is correct;
+session lifecycle is correct;
+re-registration is correct;
+packaging is correct;
+frozen runtime is correct;
+non-ASCII paths work;
+required installer behavior is verified;
+required autostart behavior is verified;
+required icon behavior is verified;
+required human gates are actually completed;
+required performance evidence exists;
+accepted Phase 0/1 evidence remains intact;
+no forbidden secrets are packaged or persisted;
+no material test gaps remain;
+documentation matches reality;
+zero material OPEN findings remain.
+27. FINAL REPORT
+
+At the end, report:
+
+VERIFIED
+
+Exact tests, commands, artifacts and numbers.
+
+FIXED
+
+Every defect discovered and what changed.
+
+HUMAN ACTIONS
+
+Anything that genuinely still requires the user.
+
+NON-GATING LIMITATIONS
+
+Only genuine limitations that do not block Phase 2.
+
+FINAL REVIEW
+
+Independent reviewer result and:
+
+[OK]
+[FIXED]
+[ANSWERED]
+[OPEN]
+FINAL VERDICT
+
+Exactly one:
+
+MAY CLOSE
+
+or
+
+MAY NOT CLOSE
+
+If MAY CLOSE, stop.
+
+If MAY NOT CLOSE, give the exact material blocker and stop.
+
+Do not create another endless review cycle without first proving the finding is material.
+
+FINAL COMMAND
+
+Do not trust the previous Phase 2 final report. Verify the actual system. Find the mistakes. Fix the mistakes. Verify the fixes. Find any additional material mistakes. Fix those too. Do not leave known material problems for me to solve. Do not fabricate human evidence. Do not silently waive requirements. Do not chase non-material imperfections.
+
+The objective is a genuinely finished Phase 2, not a report that says Phase 2 is finished.

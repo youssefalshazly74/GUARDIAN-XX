@@ -1,0 +1,5 @@
+{
+  "webhook_url": "https://YOUR-N8N-DOMAIN/webhook/guardianx/epochs",
+  "auth_token": "REPLACE_WITH_A_STRONG_RANDOM_SECRET_TOKEN",
+  "upload_interval_s": 1800
+}

@@ -1,0 +1,225 @@
+{
+  "name": "GuardianX Epoch Ingestion Webhook",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "guardianx/epochs",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "gx-webhook-1",
+      "name": "Webhook (GuardianX Epochs)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        200,
+        300
+      ],
+      "webhookId": "guardianx-epochs-ingest-v1"
+    },
+    {
+      "parameters": {
+        "jsCode": "// 1. Set your secret token in n8n env var GUARDIANX_N8N_TOKEN\n//    OR replace the fallback string below with your own strong random secret.\nconst EXPECTED_TOKEN = $env.GUARDIANX_N8N_TOKEN || 'REPLACE_WITH_A_STRONG_RANDOM_SECRET_TOKEN';\n\nconst item = $input.first().json;\nconst headers = item.headers || {};\nconst body = item.body || item;\n\nconst suppliedToken = String(\n  headers['x-guardianx-token'] || headers['X-GuardianX-Token'] || ''\n).trim();\n\nif (!EXPECTED_TOKEN || EXPECTED_TOKEN === 'REPLACE_WITH_A_STRONG_RANDOM_SECRET_TOKEN') {\n  return [{ json: { ok: false, statusCode: 500, error: 'Server token not configured in n8n workflow.' } }];\n}\n\nif (suppliedToken !== EXPECTED_TOKEN) {\n  return [{ json: { ok: false, statusCode: 401, error: 'Unauthorized: invalid or missing X-GuardianX-Token.' } }];\n}\n\nif (body.schema_version !== 1 || typeof body.device_id !== 'string' || !Array.isArray(body.epochs)) {\n  return [{ json: { ok: false, statusCode: 400, error: 'Invalid payload: expected schema_version=1, device_id, and epochs[].' } }];\n}\n\nif (body.epochs.length === 0 || body.epochs.length > 200) {\n  return [{ json: { ok: false, statusCode: 400, error: 'Invalid batch size: epochs[] must contain 1 to 200 items.' } }];\n}\n\nconst VALID_STATES = new Set(['active', 'idle']);\nfor (const ep of body.epochs) {\n  if (!ep || typeof ep.batch_id !== 'string' || typeof ep.session_id !== 'string') {\n    return [{ json: { ok: false, statusCode: 400, error: 'Each epoch must include batch_id and session_id.' } }];\n  }\n  if (!VALID_STATES.has(ep.app_state)) {\n    return [{ json: { ok: false, statusCode: 400, error: `Invalid app_state for batch_id ${ep.batch_id}` } }];\n  }\n}\n\nreturn [{\n  json: {\n    ok: true,\n    device_id: body.device_id,\n    client_version: body.client_version || 'unknown',\n    epochs: body.epochs\n  }\n}];\n"
+      },
+      "id": "gx-validate-2",
+      "name": "Verify Token & Validate Payload",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "cond-ok-true",
+              "leftValue": "={{ $json.ok }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "gx-if-3",
+      "name": "Auth & Payload Valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        680,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ ok: false, error: $json.error }) }}",
+        "options": {
+          "responseCode": "={{ $json.statusCode || 400 }}"
+        }
+      },
+      "id": "gx-respond-err-4",
+      "name": "Respond Error (401/400)",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        920,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const payload = $input.first().json;\nconst nowUtc = new Date().toISOString();\n\nreturn payload.epochs.map((ep) => ({\n  json: {\n    batch_id: ep.batch_id,\n    device_id: payload.device_id,\n    session_id: ep.session_id,\n    client_version: payload.client_version,\n    epoch_start_ms: ep.epoch_start_ms,\n    epoch_end_ms: ep.epoch_end_ms,\n    epoch_start_wall_ms: ep.epoch_start_wall_ms ?? null,\n    epoch_end_wall_ms: ep.epoch_end_wall_ms ?? null,\n    click_rate_single: ep.click_rate_single,\n    click_rate_double: ep.click_rate_double,\n    scroll_px_s: ep.scroll_px_s,\n    typing_wpm: ep.typing_wpm,\n    typing_error_rate: ep.typing_error_rate,\n    active_time_s: ep.active_time_s,\n    ram_pct: ep.ram_pct ?? null,\n    app_category: ep.app_category,\n    app_state: ep.app_state,\n    keyboard_latency_ms: ep.keyboard_latency_ms ?? null,\n    mouse_idle_s: ep.mouse_idle_s,\n    heatmap_grid_json: JSON.stringify(ep.heatmap_grid || {}),\n    sensor_integrity_flag: ep.sensor_integrity_flag ?? 0,\n    integrity_reasons_json: JSON.stringify(ep.integrity_reasons || []),\n    injected_event_count: ep.injected_event_count ?? null,\n    clock_drift_ms: ep.clock_drift_ms ?? null,\n    clock_flag: ep.clock_flag ?? null,\n    protected_pause_ms: ep.protected_pause_ms ?? null,\n    settings_hash: ep.settings_hash ?? null,\n    training_eligible: ep.training_eligible === 1 ? 1 : 0,\n    received_at_utc: nowUtc\n  }\n}));\n"
+      },
+      "id": "gx-split-5",
+      "name": "Expand Epochs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        920,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO guardianx_epochs (\n  batch_id, device_id, session_id, client_version,\n  epoch_start_ms, epoch_end_ms, epoch_start_wall_ms, epoch_end_wall_ms,\n  click_rate_single, click_rate_double, scroll_px_s, typing_wpm,\n  typing_error_rate, active_time_s, ram_pct, app_category, app_state,\n  keyboard_latency_ms, mouse_idle_s, heatmap_grid,\n  sensor_integrity_flag, integrity_reasons, injected_event_count,\n  clock_drift_ms, clock_flag, protected_pause_ms, settings_hash,\n  training_eligible, received_at_utc\n) VALUES (\n  $1, $2, $3, $4,\n  $5, $6, $7, $8,\n  $9, $10, $11, $12,\n  $13, $14, $15, $16, $17,\n  $18, $19, $20::jsonb,\n  $21, $22::jsonb, $23,\n  $24, $25, $26, $27,\n  $28, $29::timestamptz\n)\nON CONFLICT (batch_id) DO NOTHING\nRETURNING batch_id;",
+        "options": {
+          "queryReplacement": "={{ [$json.batch_id, $json.device_id, $json.session_id, $json.client_version, $json.epoch_start_ms, $json.epoch_end_ms, $json.epoch_start_wall_ms, $json.epoch_end_wall_ms, $json.click_rate_single, $json.click_rate_double, $json.scroll_px_s, $json.typing_wpm, $json.typing_error_rate, $json.active_time_s, $json.ram_pct, $json.app_category, $json.app_state, $json.keyboard_latency_ms, $json.mouse_idle_s, $json.heatmap_grid_json, $json.sensor_integrity_flag, $json.integrity_reasons_json, $json.injected_event_count, $json.clock_drift_ms, $json.clock_flag, $json.protected_pause_ms, $json.settings_hash, $json.training_eligible, $json.received_at_utc] }}"
+        }
+      },
+      "id": "gx-postgres-6",
+      "name": "Upsert Epoch (PostgreSQL)",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        1160,
+        200
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const sentItems = $('Expand Epochs').all();\nconst inserted = $input.all().filter((it) => it.json && it.json.batch_id).length;\nreturn [{\n  json: {\n    ok: true,\n    received: sentItems.length,\n    inserted,\n    duplicates_ignored: sentItems.length - inserted\n  }\n}];\n"
+      },
+      "id": "gx-summary-7",
+      "name": "Build Response Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200
+        }
+      },
+      "id": "gx-respond-ok-8",
+      "name": "Respond 200 OK",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1640,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook (GuardianX Epochs)": {
+      "main": [
+        [
+          {
+            "node": "Verify Token & Validate Payload",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Token & Validate Payload": {
+      "main": [
+        [
+          {
+            "node": "Auth & Payload Valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auth & Payload Valid?": {
+      "main": [
+        [
+          {
+            "node": "Expand Epochs",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond Error (401/400)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Expand Epochs": {
+      "main": [
+        [
+          {
+            "node": "Upsert Epoch (PostgreSQL)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert Epoch (PostgreSQL)": {
+      "main": [
+        [
+          {
+            "node": "Build Response Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Response Summary": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 OK",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "guardianx-epochs-ingest-v1"
+}
